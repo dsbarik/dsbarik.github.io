@@ -1,0 +1,126 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { profile } from '../data/profile';
+
+const base = import.meta.env.BASE_URL;
+
+const navLinks = [
+  { label: 'Home', href: `${base}` },
+  { label: 'About', href: `${base}#about` },
+  { label: 'Skills', href: `${base}#skills` },
+  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Publications', href: `${base}#publications` },
+  { label: 'Contact', href: `${base}#contact` },
+];
+---
+
+<nav
+  id="navbar"
+  class="fixed top-0 left-0 right-0 z-50 border-b border-[var(--color-border)] backdrop-blur-lg transition-all"
+  style="background: var(--color-navbar);"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <!-- Logo -->
+    <a href={base} class="text-xl font-extrabold gradient-text-2 transition-transform hover:scale-105">
+      {profile.name.split(' ')[0]}<span class="text-[var(--color-primary)]">.</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden items-center gap-8 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="nav-link relative text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <ThemeToggle />
+    </div>
+
+    <!-- Mobile controls -->
+    <div class="flex items-center gap-3 md:hidden">
+      <ThemeToggle />
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-primary)]"
+      >
+        <i class="fas fa-bars" id="menu-icon-open"></i>
+        <i class="fas fa-times hidden" id="menu-icon-close"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-[var(--color-border)] bg-[var(--color-bg-card)] md:hidden"
+  >
+    <div class="flex flex-col gap-1 px-6 py-4">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+
+    btn?.addEventListener('click', () => {
+      menu?.classList.toggle('hidden');
+      openIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu?.classList.add('hidden');
+        openIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      });
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        navbar?.style.setProperty('box-shadow', '0 4px 20px var(--color-shadow)');
+      } else {
+        navbar?.style.setProperty('box-shadow', 'none');
+      }
+    });
+  })();
+</script>

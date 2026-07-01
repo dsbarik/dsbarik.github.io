@@ -1,0 +1,64 @@
+---
+import { profile } from '../data/profile';
+
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+
+const socials = [
+  { url: profile.social.github, icon: 'fab fa-github', label: 'GitHub' },
+  { url: profile.social.linkedin, icon: 'fab fa-linkedin', label: 'LinkedIn' },
+  { url: profile.social.kaggle, icon: 'fab fa-kaggle', label: 'Kaggle' },
+  { url: profile.social.twitter, icon: 'fab fa-twitter', label: 'Twitter' },
+].filter((s) => s.url);
+---
+
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-6 py-10">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
+    <div class="text-center sm:text-left">
+      <p class="font-bold text-[var(--color-text)]">{profile.name}</p>
+      <p class="text-sm text-[var(--color-text-muted)]">
+        &copy; {year} · Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-[var(--color-primary)] hover:underline">Astro</a>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      {
+        socials.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-muted)] transition-all hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          >
+            <i class={social.icon} />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <a
+    href={base}
+    id="back-to-top"
+    class="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-lg transition-all hover:-translate-y-1 opacity-0 pointer-events-none"
+    aria-label="Back to top"
+  >
+    <i class="fas fa-arrow-up"></i>
+  </a>
+</footer>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (!btn) return;
+      if (window.scrollY > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+  })();
+</script>

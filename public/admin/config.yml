@@ -1,0 +1,198 @@
+# Decap CMS configuration
+# Docs: https://decapcms.org/docs/configuration-options/
+
+# After enabling GitHub Pages, set up a Git Gateway via Netlify Identity
+# or use GitHub OAuth. See: https://decapcms.org/docs/github-backend/
+backend:
+  name: github
+  repo: dsbarik/Portfolio
+  branch: main
+  # Enable local proxy backend for development (localhost only)
+  local_backend: true
+  # Use base_url if you self-host an OAuth provider (e.g. with Netlify).
+  # base_url: https://your-oauth-proxy.netlify.app
+
+# The folder where uploaded media (images) is stored
+media_folder: "public/images/uploads"
+# The public path that those images are served from on the live site.
+# Because the site is built from src/, the image is referenced relative to /
+public_folder: "/images/uploads"
+
+# Use the site's base path so CMS works under /portfolio/admin/
+site_url: https://dsbarik.github.io/portfolio/
+display_url: https://dsbarik.github.io/portfolio/
+
+# Auto-generate slug from title
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_re: "[^a-zA-Z0-9-_]+"
+
+collections:
+  # ============================
+  # PROJECTS (Case Studies)
+  # ============================
+  - name: "projects"
+    label: "Projects (Case Studies)"
+    label_singular: "Project"
+    folder: "src/content/projects"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} — {{timeFrame}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Short Description", name: "shortDescription", widget: "text", required: false }
+      - {
+          label: "Association / Client",
+          name: "association",
+          widget: "string",
+          required: false,
+        }
+      - { label: "Time Frame", name: "timeFrame", widget: "string", required: false }
+      - { label: "Your Role", name: "role", widget: "string", required: false }
+      - {
+          label: "Featured Image",
+          name: "featuredImage",
+          widget: "image",
+          required: false,
+          hint: "Upload a project screenshot. Stored under /images/uploads/, but referenced as a relative path.",
+        }
+      - {
+          label: "Tech Stack",
+          name: "techStack",
+          widget: "list",
+          required: false,
+          default: [],
+        }
+      - { label: "GitHub URL", name: "githubUrl", widget: "string", required: false }
+      - { label: "Live Demo URL", name: "liveUrl", widget: "string", required: false }
+      - { label: "Published", name: "isPublished", widget: "boolean", default: true }
+      - { label: "Featured", name: "isFeatured", widget: "boolean", default: false }
+      - { label: "Order", name: "order", widget: "number", default: 0, required: false }
+      - {
+          label: "Case Study Content",
+          name: "body",
+          widget: "markdown",
+          hint: "Use ## headings for sections: Overview, Problem Statement, Approach & Methodology, Key Results, Technical Details, Key Learnings",
+        }
+
+  # ============================
+  # PUBLICATIONS
+  # ============================
+  - name: "publications"
+    label: "Publications & Research"
+    label_singular: "Publication"
+    folder: "src/content/publications"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} — {{pubType}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Venue / Source", name: "venue", widget: "string", required: false }
+      - {
+          label: "Type",
+          name: "pubType",
+          widget: "select",
+          default: "other",
+          options:
+            [
+              { label: "Research Paper", value: "paper" },
+              { label: "Kaggle", value: "kaggle" },
+              { label: "Blog Post", value: "blog" },
+              { label: "Competition", value: "competition" },
+              { label: "Other", value: "other" },
+            ],
+        }
+      - { label: "Date", name: "date", widget: "string", required: false, hint: "e.g. 'Mar 2026'" }
+      - { label: "URL", name: "url", widget: "string", required: false }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Order", name: "order", widget: "number", default: 0, required: false }
+      - { label: "Details", name: "body", widget: "markdown", required: false }
+
+  # ============================
+  # CERTIFICATIONS
+  # ============================
+  - name: "certifications"
+    label: "Certifications & Courses"
+    label_singular: "Certification"
+    folder: "src/content/certifications"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{name}} — {{issuer}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Issuer", name: "issuer", widget: "string", required: false }
+      - { label: "Date", name: "date", widget: "string", required: false }
+      - { label: "Credential URL", name: "credentialUrl", widget: "string", required: false }
+      - { label: "Credential ID", name: "credentialId", widget: "string", required: false }
+      - { label: "Badge Image", name: "badgeImage", widget: "image", required: false }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Order", name: "order", widget: "number", default: 0, required: false }
+      - { label: "Details", name: "body", widget: "markdown", required: false }
+
+  # ============================
+  # EXPERIENCE
+  # ============================
+  - name: "experience"
+    label: "Experience"
+    label_singular: "Experience"
+    folder: "src/content/experience"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{position}} — {{company}}"
+    fields:
+      - { label: "Position", name: "position", widget: "string" }
+      - { label: "Company", name: "company", widget: "string", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Start Date", name: "startDate", widget: "string", required: true, hint: "Format: YYYY-MM (e.g. 2025-06)" }
+      - { label: "End Date", name: "endDate", widget: "string", required: false, hint: "Leave blank if current" }
+      - { label: "Currently Working Here", name: "isCurrent", widget: "boolean", default: false }
+      - {
+          label: "Type",
+          name: "type",
+          widget: "select",
+          default: "experience",
+          options:
+            [
+              { label: "Experience", value: "experience" },
+              { label: "Internship", value: "internship" },
+              { label: "Research", value: "research" },
+            ],
+        }
+      - { label: "Order", name: "order", widget: "number", default: 0, required: false }
+      - { label: "Description", name: "body", widget: "markdown", required: false, hint: "Markdown bullet points or paragraphs" }
+
+  # ============================
+  # EDUCATION
+  # ============================
+  - name: "education"
+    label: "Education"
+    label_singular: "Education"
+    folder: "src/content/education"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    summary: "{{degree}} — {{institution}}"
+    fields:
+      - { label: "Degree", name: "degree", widget: "string" }
+      - { label: "Institution", name: "institution", widget: "string", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Start Date", name: "startDate", widget: "string", required: true, hint: "Format: YYYY (e.g. 2021)" }
+      - { label: "End Date", name: "endDate", widget: "string", required: false, hint: "Leave blank if current" }
+      - { label: "Currently Studying Here", name: "isCurrent", widget: "boolean", default: false }
+      - { label: "Order", name: "order", widget: "number", default: 0, required: false }
+      - { label: "Description", name: "body", widget: "markdown", required: false }

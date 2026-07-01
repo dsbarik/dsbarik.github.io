@@ -1,0 +1,26 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "AI/ML Engineer & Data Scientist Portfolio",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cms": "npx decap-server",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.2.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "decap-server": "^3.9.1",
+    "tailwindcss": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "sharp": true
+  }
+}

@@ -1,0 +1,123 @@
+---
+import { profile } from '../data/profile';
+import { assetUrl } from '../utils/asset';
+
+const socials = [
+  { url: profile.social.github, icon: 'fab fa-github', label: 'GitHub' },
+  { url: profile.social.linkedin, icon: 'fab fa-linkedin', label: 'LinkedIn' },
+  { url: profile.social.kaggle, icon: 'fab fa-kaggle', label: 'Kaggle' },
+  { url: profile.social.twitter, icon: 'fab fa-twitter', label: 'Twitter' },
+].filter((s) => s.url);
+---
+
+<section
+  id="home"
+  class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-20"
+>
+  <!-- Animated gradient blobs background -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div
+      class="animate-blob absolute -left-20 top-20 h-72 w-72 rounded-full bg-[var(--color-primary)] opacity-20 blur-3xl"
+    >
+    </div>
+    <div
+      class="animate-blob animation-delay-2000 absolute right-0 top-40 h-72 w-72 rounded-full bg-[var(--color-secondary)] opacity-20 blur-3xl"
+    >
+    </div>
+    <div
+      class="animate-blob animation-delay-4000 absolute bottom-10 left-1/3 h-72 w-72 rounded-full bg-[var(--color-accent)] opacity-20 blur-3xl"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-4xl text-center">
+    <!-- Status badge -->
+    <div
+      class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 text-sm text-[var(--color-text-secondary)]"
+    >
+      <span class="relative flex h-2 w-2">
+        <span
+          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"
+        ></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+      </span>
+      Open to opportunities
+    </div>
+
+    <!-- Name -->
+    <h1
+      class="reveal text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl"
+      style="transition-delay: 0.1s;"
+    >
+      Hi, I'm <span class="gradient-text">{profile.name}</span>
+    </h1>
+
+    <!-- Title -->
+    <h2
+      class="reveal mt-4 text-2xl font-semibold text-[var(--color-text-secondary)] sm:text-3xl"
+      style="transition-delay: 0.2s;"
+    >
+      {profile.title}
+    </h2>
+
+    <!-- Bio -->
+    <p
+      class="reveal mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-muted)]"
+      style="transition-delay: 0.3s;"
+    >
+      {profile.bio}
+    </p>
+
+    <!-- CTA buttons -->
+    <div
+      class="reveal mt-8 flex flex-wrap items-center justify-center gap-4"
+      style="transition-delay: 0.4s;"
+    >
+      <a
+        href={assetUrl(profile.resume)}
+        download
+        class="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-6 py-3 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+      >
+        <i class="fas fa-download transition-transform group-hover:translate-y-0.5"></i>
+        Download Resume
+      </a>
+      <a
+        href={`mailto:${profile.email}`}
+        class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-primary)] bg-[var(--color-primary)]/10 px-6 py-3 font-semibold text-[var(--color-primary)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-primary)]/20"
+      >
+        <i class="fas fa-envelope"></i>
+        Get In Touch
+      </a>
+    </div>
+
+    <!-- Social links -->
+    {
+      socials.length > 0 && (
+        <div class="reveal mt-8 flex items-center justify-center gap-4" style="transition-delay: 0.5s;">
+          {socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+            >
+              <i class={`${social.icon} text-lg`} />
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    <!-- Scroll indicator -->
+    <a
+      href="#about"
+      class="reveal mt-16 inline-flex flex-col items-center gap-2 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
+      style="transition-delay: 0.6s;"
+      aria-label="Scroll down"
+    >
+      <span class="text-xs uppercase tracking-widest">Scroll</span>
+      <i class="fas fa-chevron-down animate-bounce text-sm"></i>
+    </a>
+  </div>
+</section>

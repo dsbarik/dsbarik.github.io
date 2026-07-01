@@ -1,0 +1,55 @@
+---
+import { profile } from '../data/profile';
+import { assetUrl } from '../utils/asset';
+---
+
+<section id="about" class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal mb-12 text-center">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+        Get to know me
+      </p>
+      <h2 class="text-4xl font-extrabold gradient-text-2">About Me</h2>
+    </div>
+
+    <div class="grid items-center gap-12 md:grid-cols-5">
+      <!-- Photo -->
+      <div class="reveal md:col-span-2" style="transition-delay: 0.1s;">
+        <div class="relative mx-auto max-w-xs">
+          <div
+            class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-accent)] opacity-30 blur-2xl"
+          >
+          </div>
+          <div
+            class="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)]"
+          >
+            <img
+              src={assetUrl(profile.photo)}
+              alt={profile.name}
+              class="aspect-square w-full object-cover"
+              onerror="this.parentElement.style.display='none'"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio + highlights -->
+      <div class="md:col-span-3" style="transition-delay: 0.2s;">
+        <div class="reveal space-y-4 whitespace-pre-line text-lg leading-relaxed text-[var(--color-text-secondary)]">
+          {profile.about}
+        </div>
+
+        <!-- Highlights -->
+        <div class="reveal mt-8 flex flex-wrap gap-2" style="transition-delay: 0.3s;">
+          {
+            profile.highlights.map((h) => (
+              <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 text-sm font-medium text-[var(--color-text-secondary)]">
+                {h}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

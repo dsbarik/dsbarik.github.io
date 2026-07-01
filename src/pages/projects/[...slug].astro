@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { profile } from '../../data/profile';
+import { assetUrl } from '../../utils/asset';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    // Strip file extension for clean URLs
+    params: { slug: project.id.replace(/\.md$/, '') },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const {
+  title,
+  association,
+  timeFrame,
+  role,
+  techStack,
+  featuredImage,
+  githubUrl,
+  liveUrl,
+} = project.data;
+
+const hasLinks = githubUrl || liveUrl;
+const hasMeta = association || timeFrame || role;
+---
+
+<Layout title={`${title} — ${profile.name}`} description={project.data.shortDescription}>
+  <Navbar />
+  <main>
+    <article class="px-6 pt-32 pb-24">
+      <div class="mx-auto max-w-3xl">
+        <!-- Back link -->
+        <a
+          href={`${import.meta.env.BASE_URL}#projects`}
+          class="reveal mb-8 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
+        >
+          <i class="fas fa-arrow-left"></i>
+          Back to projects
+        </a>
+
+        <!-- Header -->
+        <header class="reveal mb-8">
+          <h1 class="text-4xl font-extrabold leading-tight gradient-text-2 sm:text-5xl">
+            {title}
+          </h1>
+
+          <!-- Meta grid -->
+          {
+            hasMeta && (
+              <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                {association && (
+                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Association</p>
+                    <p class="mt-1 font-semibold text-[var(--color-text)]">{association}</p>
+                  </div>
+                )}
+                {timeFrame && (
+                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Time Frame</p>
+                    <p class="mt-1 font-semibold text-[var(--color-text)]">{timeFrame}</p>
+                  </div>
+                )}
+                {role && (
+                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Role</p>
+                    <p class="mt-1 font-semibold text-[var(--color-text)]">{role}</p>
+                  </div>
+                )}
+              </div>
+            )
+          }
+        </header>
+
+        <!-- Featured image -->
+        {
+          featuredImage && (
+            <div class="reveal mb-10 overflow-hidden rounded-2xl border border-[var(--color-border)]">
+              <img src={assetUrl(featuredImage)} alt={title} class="w-full object-cover" />
+            </div>
+          )
+        }
+
+        <!-- Body content (case study sections from markdown) -->
+        <div class="prose-custom reveal mb-10">
+          <Content />
+        </div>
+
+        <!-- Tech stack -->
+        {
+          techStack.length > 0 && (
+            <div class="reveal mb-10">
+              <h2 class="mb-4 text-xl font-bold text-[var(--color-text)]">Tech Stack</h2>
+              <div class="flex flex-wrap gap-2">
+                {techStack.map((tech) => (
+                  <span class="rounded-lg bg-gradient-to-br from-[var(--color-primary)]/15 to-[var(--color-secondary)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)]/20">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        <!-- Links -->
+        {
+          hasLinks && (
+            <div class="reveal flex flex-wrap gap-4 border-t border-[var(--color-border)] pt-8">
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] px-5 py-2.5 font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                >
+                  <i class="fab fa-github" />
+                  View Code
+                </a>
+              )}
+              {liveUrl && (
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-5 py-2.5 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5"
+                >
+                  <i class="fas fa-external-link-alt" />
+                  Live Demo
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>

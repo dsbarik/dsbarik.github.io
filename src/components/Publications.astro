@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+
+const publications = (await getCollection('publications')).sort(
+  (a, b) => b.data.order - a.data.order || (b.data.date || '').localeCompare(a.data.date || '')
+);
+
+const typeIcons: Record<string, string> = {
+  paper: 'fas fa-file-lines',
+  kaggle: 'fab fa-kaggle',
+  blog: 'fas fa-blog',
+  competition: 'fas fa-trophy',
+  other: 'fas fa-circle-info',
+};
+
+const typeLabels: Record<string, string> = {
+  paper: 'Research Paper',
+  kaggle: 'Kaggle',
+  blog: 'Blog Post',
+  competition: 'Competition',
+  other: 'Publication',
+};
+---
+
+<section id="publications" class="px-6 py-24">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal mb-12 text-center">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+        Research & writing
+      </p>
+      <h2 class="text-4xl font-extrabold gradient-text-2">Publications & Work</h2>
+    </div>
+
+    {
+      publications.length > 0 ? (
+        <div class="space-y-4">
+          {publications.map((pub, index) => {
+            const { title, venue, pubType, date, url, description } = pub.data;
+            const Tag = url ? 'a' : 'div';
+            return (
+              <Tag
+                href={url || undefined}
+                target={url ? '_blank' : undefined}
+                rel={url ? 'noopener noreferrer' : undefined}
+                class="reveal group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:border-[var(--color-primary)] hover:shadow-lg"
+                style={`transition-delay: ${index * 0.05}s;`}
+              >
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-secondary)]/20 text-[var(--color-primary)]">
+                  <i class={`${typeIcons[pubType] || typeIcons.other} text-xl`} />
+                </span>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-md bg-[var(--color-primary)]/10 px-2 py-0.5 text-xs font-medium text-[var(--color-primary)]">
+                      {typeLabels[pubType] || 'Publication'}
+                    </span>
+                    {venue && <span class="text-xs text-[var(--color-text-muted)]">{venue}</span>}
+                    {date && <span class="text-xs text-[var(--color-text-muted)]">· {date}</span>}
+                  </div>
+                  <h3 class="mt-1.5 font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-primary)]">
+                    {title}
+                  </h3>
+                  {description && (
+                    <p class="mt-1 text-sm text-[var(--color-text-secondary)]">{description}</p>
+                  )}
+                </div>
+                {url && (
+                  <i class="fas fa-arrow-up-right-from-square mt-1 text-sm text-[var(--color-text-muted)] transition-colors group-hover:text-[var(--color-primary)]" />
+                )}
+              </Tag>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="reveal rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-16 text-center">
+          <i class="fas fa-file-lines mb-4 text-4xl text-[var(--color-text-muted)]" />
+          <p class="text-[var(--color-text-muted)]">No publications yet.</p>
+        </div>
+      )
+    }
+  </div>
+</section>

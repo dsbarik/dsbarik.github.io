@@ -1,0 +1,76 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  location?: string;
+  dateRange: string;
+  description?: string;
+  /** 'experience' | 'education' */
+  kind: 'experience' | 'education';
+  /** position in the list — used to alternate sides */
+  index: number;
+}
+
+const { title, subtitle, location, dateRange, description, kind, index } =
+  Astro.props;
+const isLeft = index % 2 === 0;
+---
+
+<div class={`relative flex md:items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+  <!-- Card -->
+  <div class={`md:w-1/2 ${isLeft ? 'md:pr-12 text-left' : 'md:pl-12 md:text-right'} pl-12 md:pl-0`}>
+    <div
+      class="reveal group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-xl"
+    >
+      <span
+        class={`inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${kind === 'experience' ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)]' : 'bg-[var(--color-secondary)]/15 text-[var(--color-secondary)]'}`}
+      >
+        {kind === 'experience' ? 'Experience' : 'Education'}
+      </span>
+
+      <h3 class="mt-3 text-lg font-bold text-[var(--color-text)]">{title}</h3>
+
+      {
+        subtitle && (
+          <p class="mt-0.5 font-semibold text-[var(--color-primary)]">
+            <i class={`fas ${kind === 'experience' ? 'fa-building' : 'fa-university'} mr-1.5 text-xs`} />
+            {subtitle}
+          </p>
+        )
+      }
+
+      {
+        location && (
+          <p class="mt-1 text-sm text-[var(--color-text-muted)]">
+            <i class="fas fa-map-marker-alt mr-1.5 text-xs" />
+            {location}
+          </p>
+        )
+      }
+
+      {
+        description && (
+          <div class="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--color-text-secondary)]">
+            {description}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Center dot -->
+  <div class="absolute left-4 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 z-10">
+    <span
+      class={`flex h-8 w-8 items-center justify-center rounded-full border-4 border-[var(--color-bg)] ${kind === 'experience' ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-secondary)]'}`}
+    >
+    </span>
+  </div>
+
+  <!-- Date badge (opposite side on desktop) -->
+  <div class={`hidden md:block md:w-1/2 ${isLeft ? 'md:pl-12 text-left' : 'md:pr-12 text-right'}`}>
+    <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-3 py-1 text-sm font-medium text-[var(--color-text-secondary)]">
+      <i class="far fa-calendar-alt mr-1.5"></i>
+      {dateRange}
+    </span>
+  </div>
+</div>

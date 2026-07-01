@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { assetUrl } from '../utils/asset';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, shortDescription, techStack, featuredImage, timeFrame } =
+  project.data;
+const slug = project.id.replace(/\.md$/, '');
+const href = `${import.meta.env.BASE_URL}projects/${slug}`;
+---
+
+<article
+  class="reveal group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-all hover:-translate-y-2 hover:border-[var(--color-primary)] hover:shadow-2xl"
+>
+  <!-- Image -->
+  <a href={href} class="relative block aspect-video overflow-hidden bg-gradient-to-br from-[var(--color-primary)]/30 to-[var(--color-secondary)]/30">
+    {
+      featuredImage ? (
+        <img
+          src={assetUrl(featuredImage)}
+          alt={title}
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+      ) : (
+        <div class="flex h-full w-full items-center justify-center">
+          <i class="fas fa-brain text-5xl text-white/30" />
+        </div>
+      )
+    }
+    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
+  </a>
+
+  <!-- Content -->
+  <div class="flex flex-1 flex-col p-6">
+    <div class="mb-2 flex items-center gap-2">
+      {
+        timeFrame && (
+          <span class="text-xs font-medium text-[var(--color-text-muted)]">
+            <i class="far fa-calendar-alt mr-1" />
+            {timeFrame}
+          </span>
+        )
+      }
+    </div>
+
+    <h3 class="mb-2 text-xl font-bold text-[var(--color-text)]">
+      <a href={href} class="transition-colors hover:text-[var(--color-primary)]">
+        {title}
+      </a>
+    </h3>
+
+    {
+      shortDescription && (
+        <p class="mb-4 line-clamp-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+          {shortDescription}
+        </p>
+      )
+    }
+
+    <!-- Tech tags -->
+    {
+      techStack.length > 0 && (
+        <div class="mb-4 flex flex-wrap gap-1.5">
+          {techStack.slice(0, 4).map((tech) => (
+            <span class="rounded-md bg-[var(--color-primary)]/10 px-2 py-0.5 text-xs font-medium text-[var(--color-primary)]">
+              {tech}
+            </span>
+          ))}
+          {techStack.length > 4 && (
+            <span class="rounded-md px-2 py-0.5 text-xs font-medium text-[var(--color-text-muted)]">
+              +{techStack.length - 4}
+            </span>
+          )}
+        </div>
+      )
+    }
+
+    <a
+      href={href}
+      class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] transition-all hover:gap-3"
+    >
+      Read Case Study
+      <i class="fas fa-arrow-right text-xs"></i>
+    </a>
+  </div>
+</article>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

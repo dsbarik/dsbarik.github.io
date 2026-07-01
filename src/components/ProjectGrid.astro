@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.isPublished))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="px-6 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal mb-12 text-center">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+        My work
+      </p>
+      <h2 class="text-4xl font-extrabold gradient-text-2">Featured Projects</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-[var(--color-text-muted)]">
+        A selection of ML and data science projects — click any card to read the full case study.
+      </p>
+    </div>
+
+    {
+      projects.length > 0 ? (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      ) : (
+        <div class="reveal rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-20 text-center">
+          <i class="fas fa-folder-open mb-4 text-4xl text-[var(--color-text-muted)]" />
+          <p class="text-[var(--color-text-muted)]">No projects published yet. Add some via the admin panel!</p>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -24,35 +24,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
-        run: uv sync
+        run: npm ci
 
-      - name: Set DEBUG=False for production
-        run: sed -i 's/DEBUG = True/DEBUG = False/g' portfolio/settings.py
-
-      - name: Collect static files
-        run: uv run python manage.py collectstatic --noinput
-
-      - name: Generate static site with django-distill
-        run: uv run python manage.py distill-local dist --force
-
-      - name: Copy static and media files to dist
-        run: |
-          cp -r staticfiles dist/static
-          cp -r media dist/media
-
-      - name: Fix URLs for GitHub Pages subdirectory
-        run: |
-          find dist -name "*.html" -type f -exec sed -i 's|href="/"|href="/portfolio/"|g' {} +
-          find dist -name "*.html" -type f -exec sed -i 's|href="/project/|href="/portfolio/project/|g' {} +
+      - name: Build with Astro
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

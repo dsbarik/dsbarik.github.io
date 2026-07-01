@@ -1,0 +1,43 @@
+---
+// Theme toggle button — respects prefers-color-scheme, persists choice in localStorage.
+// Uses a class-based selector so multiple instances (desktop + mobile) stay in sync.
+---
+
+<button
+  type="button"
+  aria-label="Toggle dark mode"
+  class="theme-toggle-btn relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] transition-all hover:text-[var(--color-primary)] hover:border-[var(--color-primary)]"
+>
+  <i class="fa-solid fa-sun theme-icon-sun"></i>
+  <i class="fa-solid fa-moon theme-icon-moon"></i>
+</button>
+
+<style>
+  /* Sun shown in dark mode (to switch to light), moon shown in light mode */
+  .theme-icon-sun {
+    display: none;
+  }
+  .theme-icon-moon {
+    display: inline;
+  }
+  :global(.dark) .theme-icon-sun {
+    display: inline;
+  }
+  :global(.dark) .theme-icon-moon {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    if (window.__themeToggleInit) return;
+    window.__themeToggleInit = true;
+
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    });
+  })();
+</script>
