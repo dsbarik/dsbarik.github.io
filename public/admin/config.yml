@@ -4,13 +4,11 @@
 # After enabling GitHub Pages, set up a Git Gateway via Netlify Identity
 # or use GitHub OAuth. See: https://decapcms.org/docs/github-backend/
 backend:
-  name: github
-  repo: dsbarik/Portfolio
+  name: git-gateway
   branch: main
-  # Enable local proxy backend for development (localhost only)
+  # Enable local proxy backend for development (localhost only).
+  # Ignored in production — Netlify Identity handles auth there.
   local_backend: true
-  # Use base_url if you self-host an OAuth provider (e.g. with Netlify).
-  # base_url: https://your-oauth-proxy.netlify.app
 
 # The folder where uploaded media (images) is stored
 media_folder: "public/images/uploads"

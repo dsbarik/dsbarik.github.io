@@ -8,9 +8,21 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   </head>
   <body>
+    <!-- Netlify Identity widget — required for the Git Gateway login dialog -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <!-- Tell Decap CMS to load config from the correct subdirectory path -->
     <script>
       window.CMS_CONFIG = { config_url: '/portfolio/admin/config.yml' };
+      // Redirect back to the admin after Netlify Identity login
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', (user) => {
+          if (!user) {
+            window.netlifyIdentity.on('login', () => {
+              document.location.href = '/portfolio/admin/';
+            });
+          }
+        });
+      }
     </script>
     <!-- Include the Decap CMS script -->
     <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
