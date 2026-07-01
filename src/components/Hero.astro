@@ -1,13 +1,17 @@
 ---
 import { profile } from '../data/profile';
 import { assetUrl } from '../utils/asset';
+import siteConfig from '../data/siteConfig.json';
+
+const { socialLinks } = siteConfig;
 
 const socials = [
-  { url: profile.social.github, icon: 'fab fa-github', label: 'GitHub' },
-  { url: profile.social.linkedin, icon: 'fab fa-linkedin', label: 'LinkedIn' },
-  { url: profile.social.kaggle, icon: 'fab fa-kaggle', label: 'Kaggle' },
-  { url: profile.social.twitter, icon: 'fab fa-twitter', label: 'Twitter' },
-].filter((s) => s.url);
+  { url: profile.social.github, icon: 'fab fa-github', label: 'GitHub', show: socialLinks.github },
+  { url: profile.social.linkedin, icon: 'fab fa-linkedin', label: 'LinkedIn', show: socialLinks.linkedin },
+  { url: profile.social.kaggle, icon: 'fab fa-kaggle', label: 'Kaggle', show: socialLinks.kaggle },
+  { url: profile.social.twitter, icon: 'fab fa-twitter', label: 'Twitter', show: socialLinks.twitter },
+]
+  .filter((s) => s.show && s.url);
 ---
 
 <section

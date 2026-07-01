@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "about": true,
+    "skills": true,
+    "projects": true,
+    "timeline": true,
+    "publications": true,
+    "certifications": true,
+    "contact": true
+  },
+  "socialLinks": {
+    "github": true,
+    "linkedin": true,
+    "kaggle": true,
+    "twitter": false
+  }
+}

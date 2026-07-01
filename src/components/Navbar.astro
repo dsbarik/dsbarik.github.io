@@ -1,17 +1,19 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { profile } from '../data/profile';
+import siteConfig from '../data/siteConfig.json';
 
 const base = import.meta.env.BASE_URL;
+const { sections } = siteConfig;
 
 const navLinks = [
-  { label: 'Home', href: `${base}` },
-  { label: 'About', href: `${base}#about` },
-  { label: 'Skills', href: `${base}#skills` },
-  { label: 'Projects', href: `${base}#projects` },
-  { label: 'Publications', href: `${base}#publications` },
-  { label: 'Contact', href: `${base}#contact` },
-];
+  { label: 'Home', href: `${base}`, show: true },
+  { label: 'About', href: `${base}#about`, show: sections.about },
+  { label: 'Skills', href: `${base}#skills`, show: sections.skills },
+  { label: 'Projects', href: `${base}#projects`, show: sections.projects },
+  { label: 'Publications', href: `${base}#publications`, show: sections.publications },
+  { label: 'Contact', href: `${base}#contact`, show: sections.contact },
+].filter((link) => link.show);
 ---
 
 <nav

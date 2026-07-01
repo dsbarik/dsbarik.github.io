@@ -10,19 +10,22 @@ import Publications from '../components/Publications.astro';
 import Certifications from '../components/Certifications.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import siteConfig from '../data/siteConfig.json';
+
+const { sections } = siteConfig;
 ---
 
 <Layout>
   <Navbar />
   <main>
     <Hero />
-    <About />
-    <Skills />
-    <ProjectGrid />
-    <Timeline />
-    <Publications />
-    <Certifications />
-    <Contact />
+    {sections.about && <About />}
+    {sections.skills && <Skills />}
+    {sections.projects && <ProjectGrid />}
+    {sections.timeline && <Timeline />}
+    {sections.publications && <Publications />}
+    {sections.certifications && <Certifications />}
+    {sections.contact && <Contact />}
   </main>
   <Footer />
 </Layout>
