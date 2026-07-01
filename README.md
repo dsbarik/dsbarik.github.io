@@ -1,145 +1,222 @@
-# Django Portfolio Website
+# AI/ML Engineer & Data Scientist Portfolio
 
-A modern portfolio website built with Django featuring dynamic project management through the admin interface.
+A modern portfolio website built with **Astro**, **Tailwind CSS**, and **TypeScript** — deployed free on GitHub Pages.
 
-## Features
+**Live site:** [dsbarik.github.io/portfolio](https://dsbarik.github.io/portfolio/)
 
-- 🎨 **Dynamic Project Pages** - Each project has its own detail page
-- 🔧 **Django Admin CRUD** - Add, edit, delete projects through the admin interface
-- 📝 **Flexible Custom Fields** - Use JSON fields to add any custom attributes to projects
-- 🖼️ **Image Upload** - Featured images for each project
-- 🎯 **Publishing Control** - Publish/unpublish projects
-- 📱 **Responsive Design** - Works on all devices
-- 🌙 **Modern Dark Theme** - Premium gradient design with animations
+## ✨ Features
 
-## Custom Fields Examples
+- 🌙 **Dark / Light theme** — auto-detects browser preference, manual toggle, persisted in localStorage
+- 📂 **Case study project pages** — every project gets a full detail page (Overview → Problem → Approach → Results → Learnings)
+- 📅 **Alternating timeline** — Experience and Education merged chronologically in a left-right layout
+- 🏷️ **Categorized skills** — Programming, ML/DL, Data Science, Tools, Cloud, Databases
+- 📝 **Publications & Certifications** — papers, Kaggle competitions, courses
+- 📱 **Fully responsive** — mobile hamburger menu, adaptive grid layouts
+- 🎨 **Scroll-reveal animations** — elements fade in as you scroll
+- 🚀 **Zero cost hosting** — static site on GitHub Pages, auto-deploys on push
 
-The `custom_fields` JSON field allows you to add any data to your projects:
-
-```json
-{
-    "technologies": ["Python", "Django", "React"],
-    "github_url": "https://github.com/username/repo",
-    "live_url": "https://example.com",
-    "gallery": ["image1.jpg", "image2.jpg"],
-    "client": "Company Name",
-    "duration": "3 months",
-    "role": "Full Stack Developer",
-    "team_size": 5,
-    "highlights": [
-        "Reduced load time by 40%",
-        "Implemented real-time features"
-    ]
-}
-```
-
-## Setup Instructions
-
-### 1. Install Dependencies
+## 🚀 Local Development
 
 ```bash
-# Activate virtual environment
-source .venv/bin/activate
+# Install dependencies
+npm install
 
-# Install Django and Pillow (if not already installed)
-pip install django pillow
+# Start dev server (live reload at http://localhost:4321/portfolio/)
+npm run dev
+
+# Build static site to dist/
+npm run build
+
+# Preview the built site
+npm run preview
 ```
 
-### 2. Run Migrations
+## 📁 Project Structure
 
-```bash
-# Create migrations for the projects app
-python manage.py makemigrations
-
-# Apply migrations to create database tables
-python manage.py migrate
 ```
-
-### 3. Create Superuser
-
-```bash
-python manage.py createsuperuser
-# Follow the prompts to create your admin account
-```
-
-### 4. Run Development Server
-
-```bash
-python manage.py runserver
-```
-
-Visit:
-
-- **Homepage**: <http://127.0.0.1:8000/>
-- **Admin**: <http://127.0.0.1:8000/admin/>
-
-## Usage
-
-### Adding Projects via Admin
-
-1. Go to <http://127.0.0.1:8000/admin/>
-2. Log in with your superuser credentials
-3. Click on "Projects" → "Add Project"
-4. Fill in the basic information (title, description, image)
-5. Add custom fields in JSON format (see examples above)
-6. Check "Is published" to make it visible on the site
-7. Set the order number (lower numbers appear first)
-8. Save!
-
-### Custom Fields
-
-The `custom_fields` JSON field is completely flexible. You can add:
-
-- **technologies**: Array of tech stack items
-- **github_url**: Link to GitHub repository
-- **live_url**: Link to live website
-- **highlights**: Array of key achievements
-- **role**: Your role in the project
-- **duration**: How long the project took
-- **client**: Client name
-- **team_size**: Number of team members
-- Any other custom data you need!
-
-## Project Structure
-
-```bash
 Portfolio/
-├── manage.py
-├── portfolio/              # Main project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── projects/               # Projects app
-│   ├── models.py          # Project model with JSONField
-│   ├── admin.py           # Custom admin interface
-│   ├── views.py           # List and detail views
-│   └── urls.py
-├── templates/
-│   ├── base.html
-│   └── projects/
-│       ├── project_list.html
-│       └── project_detail.html
-├── static/
-│   └── css/
-│       └── style.css      # Modern dark theme styling
-└── media/                 # Uploaded images
-    └── projects/
+├── .github/workflows/deploy.yml  # GitHub Actions → GitHub Pages
+├── astro.config.mjs               # Astro config (base path, Tailwind)
+├── package.json
+├── tsconfig.json
+├── public/
+│   ├── favicon.svg
+│   ├── resume.pdf                 # Your downloadable resume
+│   └── images/
+│       ├── profile.svg            # Your profile photo
+│       └── projects/             # Project screenshots
+├── src/
+│   ├── content/                   # All editable content (Markdown files)
+│   │   ├── config.ts              # Content schemas (all fields optional)
+│   │   ├── projects/              # Each .md = one case study
+│   │   ├── publications/
+│   │   ├── certifications/
+│   │   ├── experience/
+│   │   └── education/
+│   ├── data/
+│   │   ├── profile.ts             # Name, title, bio, social links
+│   │   └── skills.ts              # Categorized skills
+│   ├── layouts/
+│   │   └── Layout.astro
+│   ├── components/                # All UI components
+│   ├── pages/
+│   │   ├── index.astro            # Homepage (all sections)
+│   │   └── projects/
+│   │       └── [...slug].astro     # Case study detail page
+│   ├── styles/
+│   │   └── global.css             # Tailwind + theme variables + animations
+│   └── utils/
+│       └── asset.ts               # Helper for BASE_URL prefixing
+└── TODO.md                        # Development notes (safe to delete)
 ```
 
-## Technologies
+## ✏️ Editing Content
 
-- **Django 6.0+** - Web framework
-- **Pillow** - Image handling
-- **SQLite** - Database (development)
-- **Custom CSS** - Modern dark theme with gradients and animations
+All content is stored as **Markdown files** in `src/content/`. To edit:
 
-## Next Steps
+### Option 1: Edit on GitHub (recommended)
 
-- Add more projects through the admin
-- Customize the CSS in `static/css/style.css`
-- Add more custom field types as needed
-- Deploy to production (consider PostgreSQL for production database)
+1. Go to [github.com/dsbarik/portfolio](https://github.com/dsbarik/portfolio)
+2. Navigate to the file you want to edit (e.g. `src/content/projects/`)
+3. Click the **pencil icon** ✏️ on any `.md` file
+4. Edit, add a commit message, and click **Commit changes**
+5. GitHub Actions will automatically rebuild and deploy in ~1 minute
+
+### Option 2: Edit locally
+
+```bash
+# Edit any file in src/content/
+code src/content/projects/my-project.md
+
+# Rebuild & preview
+npm run build && npm run preview
+```
+
+### Adding a New Project (Case Study)
+
+Create a new `.md` file in `src/content/projects/`:
+
+```markdown
+---
+title: "My New Project"
+shortDescription: "Brief one-liner for the card grid"
+association: "Personal Project"
+timeFrame: "Jan 2026 – Mar 2026"
+role: "ML Engineer"
+techStack: ["Python", "PyTorch", "Streamlit"]
+featuredImage: "/images/projects/my-project.png"
+githubUrl: "https://github.com/dsbarik/my-project"
+liveUrl: ""
+isPublished: true
+order: 1
+---
+
+## Overview
+2-3 sentence summary.
+
+## Problem Statement
+What problem were you solving?
+
+## Approach & Methodology
+- Step 1
+- Step 2
+
+## Key Results
+- **94% accuracy** on test set
+- Deployed with 500+ users
+
+## Technical Details
+Implementation specifics.
+
+## Key Learnings
+What you learned.
+```
+
+### Adding Experience / Education
+
+Create a `.md` file in `src/content/experience/` or `src/content/education/`:
+
+```markdown
+---
+position: "ML Intern"
+company: "Acme Corp"
+location: "Remote"
+startDate: "2025-06"
+endDate: "2025-08"
+isCurrent: false
+order: 1
+---
+
+- Built an NLP pipeline for document classification
+- Collaborated with the data team on preprocessing
+```
+
+### Adding Publications / Certifications
+
+Same pattern — create a `.md` file in the respective folder:
+
+```markdown
+# Publication example (src/content/publications/)
+---
+title: "Top 5% in Kaggle Competition"
+venue: "Kaggle"
+pubType: "competition"
+date: "2025-11"
+url: "https://kaggle.com/..."
+---
+
+# Certification example (src/content/certifications/)
+---
+name: "TensorFlow Developer Certificate"
+issuer: "Google"
+date: "2025-09"
+credentialUrl: "https://..."
+---
+```
+
+### Updating Profile & Skills
+
+Edit these TypeScript files directly:
+
+| What | File |
+|------|------|
+| Name, title, bio, email, social links | `src/data/profile.ts` |
+| Skills categories & items | `src/data/skills.ts` |
+
+### Adding Images
+
+1. Place images in `public/images/projects/` (for project screenshots)
+2. Place your profile photo at `public/images/profile.svg` (or `.jpg`/`.png`)
+3. Place your resume at `public/resume.pdf`
+4. Reference them in your content as `/images/projects/my-image.png`
+
+## 🛠 Customization
+
+| What to change | Where |
+|----------------|-------|
+| Colors / theme | CSS variables in `src/styles/global.css` (`:root` and `.dark`) |
+| Font | Change the Google Fonts link in `src/layouts/Layout.astro` and `$font-sans` in `global.css` |
+| Site sections order | Reorder the component imports in `src/pages/index.astro` |
+| Deployment URL | `site` and `base` in `astro.config.mjs` |
+
+## 🔄 Deployment
+
+Pushing to `main` triggers GitHub Actions automatically:
+
+```
+Push → GitHub Actions (npm ci + npm run build) → Deploy dist/ to GitHub Pages
+```
+
+Site appears at: https://dsbarik.github.io/portfolio/
+
+## 📋 Tech Stack
+
+- [Astro](https://astro.build) — Static site generator
+- [Tailwind CSS v4](https://tailwindcss.com) — Utility-first CSS
+- [TypeScript](https://typescriptlang.org) — Type safety
+- [Font Awesome](https://fontawesome.com) — Icons
+- [GitHub Actions](https://docs.github.com/en/actions) — CI/CD
 
 ## License
 
-MIT License - feel free to use for your portfolio!
+MIT License
