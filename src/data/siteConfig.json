@@ -8,10 +8,83 @@
     "certifications": true,
     "contact": true
   },
+
   "socialLinks": {
     "github": true,
     "linkedin": true,
     "kaggle": true,
     "twitter": false
-  }
+  },
+
+  "profile": {
+    "name": "Dibya Sampad Barik",
+    "title": "AI/ML Engineer & Data Scientist",
+    "bio": "AI/ML Engineer and Data Scientist passionate about building intelligent systems that solve real-world problems. I specialize in machine learning, deep learning, and turning data into actionable insights.",
+    "about": "I'm a data-driven problem solver with a strong foundation in machine learning, deep learning, and statistical analysis. My journey in AI/ML began with curiosity about how machines can learn from data, and has evolved into building end-to-end ML pipelines — from data wrangling to model deployment.\n\nI love working at the intersection of research and engineering, experimenting with the latest in NLP, computer vision, and predictive modeling. When I'm not training models, you'll find me exploring Kaggle competitions, contributing to open source, or writing about what I learn.",
+    "email": "dibya.barik@example.com",
+    "photo": "/images/profile.svg",
+    "resume": "/resume.pdf",
+    "location": "India",
+    "social": {
+      "github": "https://github.com/dsbarik",
+      "linkedin": "https://www.linkedin.com/in/dibya-sampad-barik",
+      "kaggle": "https://www.kaggle.com/",
+      "twitter": ""
+    },
+    "highlights": [
+      "Machine Learning",
+      "Deep Learning",
+      "Data Science",
+      "NLP",
+      "Computer Vision",
+      "Python"
+    ]
+  },
+
+  "skillCategories": [
+    {
+      "name": "Programming Languages",
+      "icon": "fas fa-code",
+      "skills": ["Python", "SQL", "R", "Bash", "JavaScript"]
+    },
+    {
+      "name": "Machine Learning & Deep Learning",
+      "icon": "fas fa-brain",
+      "skills": [
+        "Scikit-learn",
+        "TensorFlow",
+        "PyTorch",
+        "Keras",
+        "XGBoost",
+        "Transformers (HuggingFace)"
+      ]
+    },
+    {
+      "name": "Data Science & Analysis",
+      "icon": "fas fa-chart-line",
+      "skills": [
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Plotly",
+        "Jupyter"
+      ]
+    },
+    {
+      "name": "Tools & Platforms",
+      "icon": "fas fa-tools",
+      "skills": ["Git", "Docker", "Linux", "VS Code", "Google Colab", "Kaggle"]
+    },
+    {
+      "name": "Cloud & Deployment",
+      "icon": "fas fa-cloud",
+      "skills": ["AWS", "Streamlit", "Flask", "FastAPI", "HuggingFace Spaces"]
+    },
+    {
+      "name": "Databases",
+      "icon": "fas fa-database",
+      "skills": ["MySQL", "PostgreSQL", "MongoDB", "SQLite"]
+    }
+  ]
 }

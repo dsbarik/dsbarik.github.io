@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import TimelineItem from './TimelineItem.astro';
 
 // Fetch experience and education, then merge into a single chronological list
@@ -26,7 +26,6 @@ function formatDateRange(
   isCurrent?: boolean
 ): string {
   const fmt = (d: string) => {
-    // Accept "YYYY-MM", "YYYY", or full ISO
     if (/^\d{4}$/.test(d)) return d;
     const date = new Date(d);
     if (!isNaN(date.getTime())) {
@@ -43,37 +42,50 @@ function formatDateRange(
   return startStr;
 }
 
+// Render markdown bodies to HTML strings using render()
 const entries: TimelineEntry[] = [
-  ...experiences.map((e) => ({
-    kind: 'experience' as const,
-    title: e.data.position,
-    subtitle: e.data.company,
-    location: e.data.location,
-    dateRange: formatDateRange(
-      e.data.startDate,
-      e.data.endDate,
-      e.data.isCurrent
-    ),
-    description: e.body
-      ? e.body.trim()
-      : undefined,
-    start: e.data.startDate,
-    order: e.data.order,
-  })),
-  ...education.map((e) => ({
-    kind: 'education' as const,
-    title: e.data.degree,
-    subtitle: e.data.institution,
-    location: e.data.location,
-    dateRange: formatDateRange(
-      e.data.startDate,
-      e.data.endDate,
-      e.data.isCurrent
-    ),
-    description: e.body ? e.body.trim() : undefined,
-    start: e.data.startDate,
-    order: e.data.order,
-  })),
+  ...(await Promise.all(
+    experiences.map(async (e) => {
+      const description = e.body.trim()
+        ? (await render(e)).Content.toString().trim()
+        : undefined;
+      return {
+        kind: 'experience' as const,
+        title: e.data.position,
+        subtitle: e.data.company,
+        location: e.data.location,
+        dateRange: formatDateRange(
+          e.data.startDate,
+          e.data.endDate,
+          e.data.isCurrent
+        ),
+        description,
+        start: e.data.startDate,
+        order: e.data.order,
+      };
+    })
+  )),
+  ...(await Promise.all(
+    education.map(async (e) => {
+      const description = e.body.trim()
+        ? (await render(e)).Content.toString().trim()
+        : undefined;
+      return {
+        kind: 'education' as const,
+        title: e.data.degree,
+        subtitle: e.data.institution,
+        location: e.data.location,
+        dateRange: formatDateRange(
+          e.data.startDate,
+          e.data.endDate,
+          e.data.isCurrent
+        ),
+        description,
+        start: e.data.startDate,
+        order: e.data.order,
+      };
+    })
+  )),
 ];
 
 // Sort newest first so the most recent entry is at the top
@@ -95,7 +107,7 @@ entries.sort((a, b) => b.start.localeCompare(a.start) || a.order - b.order);
     {
       entries.length > 0 ? (
         <div class="relative">
-          <!-- Vertical center line -->
+          {/* Vertical center line */}
           <div class="absolute left-4 md:left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-gradient-to-b from-[var(--color-primary)] via-[var(--color-secondary)] to-[var(--color-accent)] opacity-30" />
 
           <div class="space-y-8">

@@ -47,15 +47,13 @@ Portfolio/
 │       └── projects/             # Project screenshots
 ├── src/
 │   ├── content/                   # All editable content (Markdown files)
-│   │   ├── config.ts              # Content schemas (all fields optional)
 │   │   ├── projects/              # Each .md = one case study
 │   │   ├── publications/
 │   │   ├── certifications/
 │   │   ├── experience/
 │   │   └── education/
 │   ├── data/
-│   │   ├── profile.ts             # Name, title, bio, social links
-│   │   └── skills.ts              # Categorized skills
+│   │   └── siteConfig.json        # ⭐ ALL personal info (profile, skills, socials, section toggles)
 │   ├── layouts/
 │   │   └── Layout.astro
 │   ├── components/                # All UI components
@@ -67,7 +65,7 @@ Portfolio/
 │   │   └── global.css             # Tailwind + theme variables + animations
 │   └── utils/
 │       └── asset.ts               # Helper for BASE_URL prefixing
-└── TODO.md                        # Development notes (safe to delete)
+└── TODO.md                        # Remaining tasks & dev notes
 ```
 
 ## ✏️ Editing Content
@@ -176,12 +174,15 @@ credentialUrl: "https://..."
 
 ### Updating Profile & Skills
 
-Edit these TypeScript files directly:
+Edit **ONE file** — `src/data/siteConfig.json`:
 
-| What | File |
-|------|------|
-| Name, title, bio, email, social links | `src/data/profile.ts` |
-| Skills categories & items | `src/data/skills.ts` |
+| What to change | Where in `siteConfig.json` |
+|---|---|
+| Name, title, bio, about, email, location | `profile.*` |
+| Social link URLs | `profile.social.*` |
+| Show/hide social links | `socialLinks.*` (true/false) |
+| Skills categories & items | `skillCategories` array |
+| Show/hide site sections | `sections.*` (true/false) |
 
 ### Adding Images
 
