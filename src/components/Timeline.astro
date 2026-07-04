@@ -15,7 +15,8 @@ type TimelineEntry = {
   subtitle?: string;
   location?: string;
   dateRange: string;
-  description?: string;
+  /** Astro component rendering the entry's markdown body (Astro 5 has no compiledContent()). */
+  Content?: any;
   start: string;
   order: number;
 };
@@ -42,13 +43,13 @@ function formatDateRange(
   return startStr;
 }
 
-// Render markdown bodies to HTML strings using render()
+// Astro 5 removed compiledContent(); render() returns a <Content /> component
+// we render directly in TimelineItem instead of trying to stringify it.
 const entries: TimelineEntry[] = [
   ...(await Promise.all(
     experiences.map(async (e) => {
-      const description = e.body.trim()
-        ? (await render(e)).Content.toString().trim()
-        : undefined;
+      const hasBody = e.body.trim().length > 0;
+      const Content = hasBody ? (await render(e)).Content : undefined;
       return {
         kind: 'experience' as const,
         title: e.data.position,
@@ -59,7 +60,7 @@ const entries: TimelineEntry[] = [
           e.data.endDate,
           e.data.isCurrent
         ),
-        description,
+        Content,
         start: e.data.startDate,
         order: e.data.order,
       };
@@ -67,9 +68,8 @@ const entries: TimelineEntry[] = [
   )),
   ...(await Promise.all(
     education.map(async (e) => {
-      const description = e.body.trim()
-        ? (await render(e)).Content.toString().trim()
-        : undefined;
+      const hasBody = e.body.trim().length > 0;
+      const Content = hasBody ? (await render(e)).Content : undefined;
       return {
         kind: 'education' as const,
         title: e.data.degree,
@@ -80,7 +80,7 @@ const entries: TimelineEntry[] = [
           e.data.endDate,
           e.data.isCurrent
         ),
-        description,
+        Content,
         start: e.data.startDate,
         order: e.data.order,
       };
@@ -117,7 +117,7 @@ entries.sort((a, b) => b.start.localeCompare(a.start) || a.order - b.order);
                 subtitle={entry.subtitle}
                 location={entry.location}
                 dateRange={entry.dateRange}
-                description={entry.description}
+                Content={entry.Content}
                 kind={entry.kind}
                 index={index}
               />
