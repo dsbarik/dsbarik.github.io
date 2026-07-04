@@ -14,11 +14,11 @@ import { skillCategories } from '../data/skills';
       <h2 class="text-4xl font-extrabold gradient-text-2">Skills & Technologies</h2>
     </div>
 
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="flex flex-wrap justify-center gap-6">
       {
         skillCategories.map((category, index) => (
           <div
-            class="reveal group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-lg"
+            class="reveal group h-full w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-lg sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
             style={`transition-delay: ${index * 0.05}s;`}
           >
             <div class="mb-4 flex items-center gap-3">

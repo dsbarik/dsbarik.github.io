@@ -1,12 +1,12 @@
 # Portfolio TODO
 
-## 🔴 Remaining Tasks
+## 🔴 Remaining Tasks (need your real info)
 
 - [ ] Fix placeholder data in `src/content/education/bachelors.md` — replace `"Your University"` with actual institution name
-- [ ] Update placeholder email in site config (`dibya.barik@example.com` → real email)
-- [ ] Add profile photo (`public/images/profile.svg` is a placeholder)
-- [ ] Add project screenshots to `public/images/projects/`
-- [ ] Upload resume to `public/resume.pdf`
+- [ ] Update placeholder email in `src/data/siteConfig.json` (`dibya.barik@example.com` → real email)
+- [ ] Add a real profile photo (`public/images/profile.svg` is a placeholder)
+- [ ] Add project screenshots to `public/images/projects/` and reference them in each project's frontmatter `featuredImage`
+- [ ] Upload your resume to `public/resume.pdf`
 
 ## 🟡 Nice-to-Have Improvements
 
@@ -22,13 +22,15 @@
 - [x] Astro 5 + Tailwind CSS 4 site setup
 - [x] Dark / Light theme toggle with localStorage persistence
 - [x] Content Collections for projects, publications, certifications, experience, education
-- [x] Alternating timeline layout (Experience + Education merged)
+- [x] Alternating timeline layout (Experience + Education merged, markdown renders correctly)
 - [x] Case study detail pages (`/projects/[slug]`)
 - [x] Responsive mobile hamburger menu
 - [x] Scroll-reveal animations (IntersectionObserver)
-- [x] `siteConfig.json` to toggle sections & social links
+- [x] `siteConfig.json` single-file config for sections & social links
 - [x] GitHub Actions CI/CD → GitHub Pages
-- [x] Consolidated all personal info into single `siteConfig.json` for easy editing
+- [x] Consolidated all personal info (profile + skills) into `siteConfig.json`
+- [x] Centered card grids with equal-height cards (projects, skills, certifications)
+- [x] Custom "DS" favicon
 
 ---
 

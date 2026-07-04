@@ -11,9 +11,11 @@ A modern portfolio website built with **Astro**, **Tailwind CSS**, and **TypeScr
 - 📅 **Alternating timeline** — Experience and Education merged chronologically in a left-right layout
 - 🏷️ **Categorized skills** — Programming, ML/DL, Data Science, Tools, Cloud, Databases
 - 📝 **Publications & Certifications** — papers, Kaggle competitions, courses
-- 📱 **Fully responsive** — mobile hamburger menu, adaptive grid layouts
+- 📱 **Fully responsive** — mobile hamburger menu, adaptive layouts
 - 🎨 **Scroll-reveal animations** — elements fade in as you scroll
+- 🃏 **Centered card grids** — partial rows center horizontally; cards stretch to equal heights
 - 🚀 **Zero cost hosting** — static site on GitHub Pages, auto-deploys on push
+- ⚙️ **One-file config** — all personal info (profile, skills, socials, section toggles) lives in `siteConfig.json`
 
 ## 🚀 Local Development
 
@@ -70,7 +72,12 @@ Portfolio/
 
 ## ✏️ Editing Content
 
-All content is stored as **Markdown files** in `src/content/`. To edit:
+There are **two kinds** of content:
+
+| Type | Where | Examples |
+|------|-------|----------|
+| **Personal info & settings** | `src/data/siteConfig.json` (one file) | Name, title, bio, email, social links, skills, section toggles |
+| **Listed content** | `src/content/**/*.md` (one file per item) | Projects, experience, education, publications, certifications |
 
 ### Option 1: Edit on GitHub (recommended)
 
