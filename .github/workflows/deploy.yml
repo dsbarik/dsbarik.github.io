@@ -10,9 +10,10 @@ permissions:
   pages: write
   id-token: write
 
+# Let a new push finish deploying rather than cancelling mid-deploy.
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
