@@ -6,7 +6,7 @@
 // COLLECTIONS below is hand-mirrored from src/content.config.ts.
 // If you change a schema there, update the matching template AND the
 // schema-presence test's required-fields list in new-entry.test.mjs.
-import { writeFile, readdir, readFile } from 'node:fs/promises';
+import { writeFile, readdir, readFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -237,6 +237,7 @@ async function main() {
 
   const order = await nextOrder(collectionDir);
   const content = cfg.template({ name, slug, order });
+  await mkdir(collectionDir, { recursive: true });
   await writeFile(targetPath, content, 'utf8');
 
   const relPath = join('src', 'content', cfg.dir, `${slug}.md`);

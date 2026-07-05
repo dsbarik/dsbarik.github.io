@@ -157,3 +157,73 @@ test('slug collision: refuses to overwrite an existing file', async () => {
     assert.equal(after, 'ORIGINAL CONTENT\n');
   });
 });
+
+// --- Schema-presence tests (drift catch) ---
+
+// Assert a frontmatter key is present in the rendered file.
+function assertFrontmatterHas(written, field) {
+  const pattern = new RegExp(`^${field}:`, 'm');
+  if (!pattern.test(written)) {
+    throw new assert.AssertionError({
+      message: `missing required frontmatter field "${field}"`,
+      actual: written.split('\n---\n')[0],
+      expected: pattern,
+    });
+  }
+}
+
+test('schema presence: project template has all required fields', async () => {
+  await withTempDir(async (dir) => {
+    const result = await runWithEnv(['project', 'X'], { CONTENT_ROOT: dir });
+    assert.equal(result.code, 0, result.stderr);
+    const written = await readFile(join(dir, 'projects', 'x.md'), 'utf8');
+    assertFrontmatterHas(written, 'title');
+    assertFrontmatterHas(written, 'techStack');
+    assertFrontmatterHas(written, 'isPublished');
+    assertFrontmatterHas(written, 'isFeatured');
+    assertFrontmatterHas(written, 'order');
+  });
+});
+
+test('schema presence: experience template has all required fields', async () => {
+  await withTempDir(async (dir) => {
+    const result = await runWithEnv(['experience', 'X'], { CONTENT_ROOT: dir });
+    assert.equal(result.code, 0, result.stderr);
+    const written = await readFile(join(dir, 'experience', 'x.md'), 'utf8');
+    assertFrontmatterHas(written, 'position');
+    assertFrontmatterHas(written, 'startDate');
+    assertFrontmatterHas(written, 'order');
+  });
+});
+
+test('schema presence: education template has all required fields', async () => {
+  await withTempDir(async (dir) => {
+    const result = await runWithEnv(['education', 'X'], { CONTENT_ROOT: dir });
+    assert.equal(result.code, 0, result.stderr);
+    const written = await readFile(join(dir, 'education', 'x.md'), 'utf8');
+    assertFrontmatterHas(written, 'degree');
+    assertFrontmatterHas(written, 'startDate');
+    assertFrontmatterHas(written, 'order');
+  });
+});
+
+test('schema presence: publication template has all required fields', async () => {
+  await withTempDir(async (dir) => {
+    const result = await runWithEnv(['publication', 'X'], { CONTENT_ROOT: dir });
+    assert.equal(result.code, 0, result.stderr);
+    const written = await readFile(join(dir, 'publications', 'x.md'), 'utf8');
+    assertFrontmatterHas(written, 'title');
+    assertFrontmatterHas(written, 'pubType');
+    assertFrontmatterHas(written, 'order');
+  });
+});
+
+test('schema presence: certification template has all required fields', async () => {
+  await withTempDir(async (dir) => {
+    const result = await runWithEnv(['certification', 'X'], { CONTENT_ROOT: dir });
+    assert.equal(result.code, 0, result.stderr);
+    const written = await readFile(join(dir, 'certifications', 'x.md'), 'utf8');
+    assertFrontmatterHas(written, 'name');
+    assertFrontmatterHas(written, 'order');
+  });
+});
