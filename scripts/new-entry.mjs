@@ -6,7 +6,7 @@
 // COLLECTIONS below is hand-mirrored from src/content.config.ts.
 // If you change a schema there, update the matching template AND the
 // schema-presence test's required-fields list in new-entry.test.mjs.
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +35,34 @@ export function slugify(name) {
     throw new Error(`Could not derive a slug from "${name}"`);
   }
   return cleaned;
+}
+
+// Scan *.md in dir for `order: <n>` lines; return max+1, or 1 if none/empty.
+// Missing directory and unparseable files are skipped (resilient).
+export async function nextOrder(dirAbsPath) {
+  let files;
+  try {
+    files = await readdir(dirAbsPath);
+  } catch (err) {
+    if (err.code === 'ENOENT') return 1;
+    throw err;
+  }
+  const mdFiles = files.filter((f) => f.endsWith('.md'));
+  let max = 0;
+  for (const f of mdFiles) {
+    let content;
+    try {
+      content = await readFile(join(dirAbsPath, f), 'utf8');
+    } catch {
+      continue; // unreadable file -> skip
+    }
+    const match = content.match(/^\s*order:\s*(\d+)/m);
+    if (match) {
+      const n = Number(match[1]);
+      if (Number.isInteger(n) && n > max) max = n;
+    }
+  }
+  return max + 1;
 }
 
 export const COLLECTIONS = {

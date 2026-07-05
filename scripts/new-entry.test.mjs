@@ -65,3 +65,45 @@ test('slugify: throws on empty result (all-symbols input)', () => {
   assert.throws(() => slugify('   '), /slug/i);
   assert.throws(() => slugify(''), /slug/i);
 });
+
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { nextOrder } from './new-entry.mjs';
+
+async function withTempDir(fn) {
+  const dir = await mkdtemp(join(tmpdir(), 'scaffold-'));
+  try {
+    await fn(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+test('nextOrder: returns 1 for an empty directory', async () => {
+  await withTempDir(async (dir) => {
+    assert.equal(await nextOrder(dir), 1);
+  });
+});
+
+test('nextOrder: returns max+1 across existing order fields', async () => {
+  await withTempDir(async (dir) => {
+    await writeFile(join(dir, 'a.md'), '---\norder: 1\n---\n');
+    await writeFile(join(dir, 'b.md'), '---\norder: 2\n---\n');
+    assert.equal(await nextOrder(dir), 3);
+  });
+});
+
+test('nextOrder: skips files with unparseable or missing order', async () => {
+  await withTempDir(async (dir) => {
+    await writeFile(join(dir, 'good.md'), '---\norder: 5\n---\n');
+    await writeFile(join(dir, 'garbage.md'), '---\norder: banana\n---\n');
+    await writeFile(join(dir, 'none.md'), '---\ntitle: No Order\n---\n');
+    assert.equal(await nextOrder(dir), 6);
+  });
+});
+
+test('nextOrder: returns 1 when directory does not exist', async () => {
+  await withTempDir(async (dir) => {
+    assert.equal(await nextOrder(join(dir, 'does-not-exist')), 1);
+  });
+});
