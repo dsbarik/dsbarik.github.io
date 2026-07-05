@@ -9,6 +9,9 @@
 import { writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 
 export const VALID_TYPES = [
   'project',
@@ -19,6 +22,21 @@ export const VALID_TYPES = [
 ];
 
 // Placeholder until Task 2; main() references it indirectly.
+// Lowercase, strip punctuation (keep hyphens/spaces/underscores),
+// collapse separators to a single hyphen, trim. Throws if the result is empty.
+export function slugify(name) {
+  const cleaned = name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s_-]+/g, '') // remove punctuation
+    .replace(/[\s_]+/g, '-') // spaces/underscores -> hyphen
+    .replace(/-+/g, '-') // collapse repeats
+    .replace(/^-+|-+$/g, ''); // trim edges
+  if (!cleaned) {
+    throw new Error(`Could not derive a slug from "${name}"`);
+  }
+  return cleaned;
+}
+
 export const COLLECTIONS = {
   project: { dir: 'projects', titleField: 'title', template: () => '' },
   experience: { dir: 'experience', titleField: 'position', template: () => '' },
@@ -66,4 +84,7 @@ async function main() {
   process.exit(1);
 }
 
-main();
+// Only run when invoked directly, not when imported by tests.
+if (isMain) {
+  main();
+}

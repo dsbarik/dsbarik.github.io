@@ -40,3 +40,28 @@ test('exits non-zero with usage when type is valid but no name given', async () 
   assert.notEqual(code, 0);
   assert.match(stderr, /usage/i);
 });
+
+import { slugify } from './new-entry.mjs';
+
+test('slugify: lowercase and hyphenate spaces', () => {
+  assert.equal(slugify('Customer Churn Prediction'), 'customer-churn-prediction');
+});
+
+test('slugify: collapses punctuation and separators', () => {
+  assert.equal(slugify('M.Sc. Computer Science'), 'msc-computer-science');
+  assert.equal(slugify('C++ / Systems'), 'c-systems');
+  assert.equal(slugify('  spaced  out  '), 'spaced-out');
+  assert.equal(slugify('under_score'), 'under-score');
+  assert.equal(slugify('---edges---'), 'edges');
+});
+
+test('slugify: trims leading/trailing hyphens', () => {
+  assert.equal(slugify('-leading'), 'leading');
+  assert.equal(slugify('trailing-'), 'trailing');
+});
+
+test('slugify: throws on empty result (all-symbols input)', () => {
+  assert.throws(() => slugify('!!!'), /slug/i);
+  assert.throws(() => slugify('   '), /slug/i);
+  assert.throws(() => slugify(''), /slug/i);
+});
