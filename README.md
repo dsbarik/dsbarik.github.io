@@ -31,6 +31,9 @@ npm run build
 
 # Preview the built site
 npm run preview
+
+# Run the scaffolder + content tests
+npm test
 ```
 
 ## 📁 Project Structure
@@ -41,6 +44,9 @@ Portfolio/
 ├── astro.config.mjs               # Astro config (base path, Tailwind)
 ├── package.json
 ├── tsconfig.json
+├── scripts/
+│   ├── new-entry.mjs             # Content scaffolder (run via npm run new:*)
+│   └── new-entry.test.mjs        # Scaffolder tests (run via npm test)
 ├── public/
 │   ├── favicon.svg
 │   ├── resume.pdf                 # Your downloadable resume
@@ -97,87 +103,34 @@ code src/content/projects/my-project.md
 npm run build && npm run preview
 ```
 
-### Adding a New Project (Case Study)
+### Adding Content (Projects, Experience, Education, etc.)
 
-Create a new `.md` file in `src/content/projects/`:
+Use the scaffolding scripts to create new entries with the correct frontmatter and body structure — no need to copy-paste existing files.
 
-```markdown
----
-title: "My New Project"
-shortDescription: "Brief one-liner for the card grid"
-association: "Personal Project"
-timeFrame: "Jan 2026 – Mar 2026"
-role: "ML Engineer"
-techStack: ["Python", "PyTorch", "Streamlit"]
-featuredImage: "/images/projects/my-project.png"
-githubUrl: "https://github.com/dsbarik/my-project"
-liveUrl: ""
-isPublished: true
-order: 1
----
-
-## Overview
-2-3 sentence summary.
-
-## Problem Statement
-What problem were you solving?
-
-## Approach & Methodology
-- Step 1
-- Step 2
-
-## Key Results
-- **94% accuracy** on test set
-- Deployed with 500+ users
-
-## Technical Details
-Implementation specifics.
-
-## Key Learnings
-What you learned.
+```bash
+npm run new:project "Project Name"
+npm run new:experience "Position Title"
+npm run new:education "Degree Name"
+npm run new:publication "Publication Title"
+npm run new:certification "Certification Name"
 ```
 
-### Adding Experience / Education
+Each command:
 
-Create a `.md` file in `src/content/experience/` or `src/content/education/`:
+- Creates a new `.md` file in the matching `src/content/<collection>/` directory
+- Auto-assigns the next available `order` value (scans existing files)
+- Refuses to overwrite an existing file on slug collision (no silent clobbering)
+- Fills frontmatter and body with greppable `TODO:` placeholders for every field
 
-```markdown
----
-position: "ML Intern"
-company: "Acme Corp"
-location: "Remote"
-startDate: "2025-06"
-endDate: "2025-08"
-isCurrent: false
-order: 1
----
+After running a command, open the new file, replace the `TODO:` placeholders with real content, then commit. Search for any remaining placeholders with:
 
-- Built an NLP pipeline for document classification
-- Collaborated with the data team on preprocessing
+```bash
+grep -rn "TODO:" src/content
 ```
 
-### Adding Publications / Certifications
+> **Schema changes:** the templates in `scripts/new-entry.mjs` are hand-mirrored from `src/content.config.ts`. If you add a required field to a schema, update the matching template **and** the corresponding assertion in `scripts/new-entry.test.mjs`, then run `npm test` to verify.
 
-Same pattern — create a `.md` file in the respective folder:
-
-```markdown
-# Publication example (src/content/publications/)
----
-title: "Top 5% in Kaggle Competition"
-venue: "Kaggle"
-pubType: "competition"
-date: "2025-11"
-url: "https://kaggle.com/..."
----
-
-# Certification example (src/content/certifications/)
----
-name: "TensorFlow Developer Certificate"
-issuer: "Google"
-date: "2025-09"
-credentialUrl: "https://..."
----
-```
+If you prefer editing on GitHub instead, the file structure follows the same frontmatter shape — copy an existing entry in the relevant `src/content/<collection>/` folder as a starting point.
 
 ### Updating Profile & Skills
 
