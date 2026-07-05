@@ -23,6 +23,9 @@
     "@tailwindcss/vite": "^4.0.0",
     "tailwindcss": "^4.0.0"
   },
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "allowScripts": {
     "esbuild": true,
     "sharp": true

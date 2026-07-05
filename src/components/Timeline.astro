@@ -48,7 +48,7 @@ function formatDateRange(
 const entries: TimelineEntry[] = [
   ...(await Promise.all(
     experiences.map(async (e) => {
-      const hasBody = e.body.trim().length > 0;
+      const hasBody = (e.body ?? '').trim().length > 0;
       const Content = hasBody ? (await render(e)).Content : undefined;
       return {
         kind: 'experience' as const,
@@ -68,7 +68,7 @@ const entries: TimelineEntry[] = [
   )),
   ...(await Promise.all(
     education.map(async (e) => {
-      const hasBody = e.body.trim().length > 0;
+      const hasBody = (e.body ?? '').trim().length > 0;
       const Content = hasBody ? (await render(e)).Content : undefined;
       return {
         kind: 'education' as const,
