@@ -216,8 +216,32 @@ async function main() {
 
   // Body implemented in later tasks. For now this branch is unreachable
   // because the only tests are the error paths above.
-  process.stderr.write('Error: scaffolder body not implemented yet.\n');
-  process.exit(1);
+  const root = process.env.CONTENT_ROOT || join(process.cwd(), 'src', 'content');
+  const cfg = COLLECTIONS[type];
+  let slug;
+  try {
+    slug = slugify(name);
+  } catch (err) {
+    process.stderr.write(`Error: ${err.message}\n`);
+    process.exit(1);
+  }
+
+  const collectionDir = join(root, cfg.dir);
+  const targetPath = join(collectionDir, `${slug}.md`);
+  if (existsSync(targetPath)) {
+    process.stderr.write(
+      `Error: ${targetPath} already exists. Refusing to overwrite.\n`,
+    );
+    process.exit(1);
+  }
+
+  const order = await nextOrder(collectionDir);
+  const content = cfg.template({ name, slug, order });
+  await writeFile(targetPath, content, 'utf8');
+
+  const relPath = join('src', 'content', cfg.dir, `${slug}.md`);
+  process.stdout.write(`Created ${relPath}\n`);
+  process.stdout.write(`Edit it, then \`git add\` it.\n`);
 }
 
 // Only run when invoked directly, not when imported by tests.

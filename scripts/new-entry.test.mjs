@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mkdir, readFile } from 'node:fs/promises';
 
 const execFileAsync = promisify(execFile);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -13,6 +14,17 @@ async function run(args) {
   // Wrap so a non-zero exit rejects (we catch to inspect stderr/code).
   return execFileAsync('node', [SCRIPT, ...args], {
     cwd: join(__dirname, '..'), // run from repo root so src/content resolves
+  }).then(
+    (r) => ({ code: 0, stdout: r.stdout, stderr: r.stderr }),
+    (e) => ({ code: e.code ?? 1, stdout: e.stdout ?? '', stderr: e.stderr ?? '' }),
+  );
+}
+
+// Like run(), but with extra env vars (used to redirect CONTENT_ROOT at temp dirs).
+async function runWithEnv(args, env) {
+  return execFileAsync('node', [SCRIPT, ...args], {
+    cwd: join(__dirname, '..'),
+    env: { ...process.env, ...env },
   }).then(
     (r) => ({ code: 0, stdout: r.stdout, stderr: r.stderr }),
     (e) => ({ code: e.code ?? 1, stdout: e.stdout ?? '', stderr: e.stderr ?? '' }),
@@ -105,5 +117,43 @@ test('nextOrder: skips files with unparseable or missing order', async () => {
 test('nextOrder: returns 1 when directory does not exist', async () => {
   await withTempDir(async (dir) => {
     assert.equal(await nextOrder(join(dir, 'does-not-exist')), 1);
+  });
+});
+
+test('happy path: writes a file with correct frontmatter and order', async () => {
+  await withTempDir(async (dir) => {
+    // Seed one existing file so order should become 2.
+    await mkdir(join(dir, 'projects'), { recursive: true });
+    await writeFile(join(dir, 'projects', 'existing.md'), '---\norder: 1\n---\n');
+
+    const result = await runWithEnv(
+      ['project', 'New Project'],
+      { CONTENT_ROOT: dir },
+    );
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /projects\/new-project\.md/);
+
+    const written = await readFile(join(dir, 'projects', 'new-project.md'), 'utf8');
+    assert.match(written, /title: "New Project"/);
+    assert.match(written, /^order: 2$/m);
+  });
+});
+
+test('slug collision: refuses to overwrite an existing file', async () => {
+  await withTempDir(async (dir) => {
+    await mkdir(join(dir, 'projects'), { recursive: true });
+    const target = join(dir, 'projects', 'dup.md');
+    await writeFile(target, 'ORIGINAL CONTENT\n');
+
+    const result = await runWithEnv(
+      ['project', 'Dup'],
+      { CONTENT_ROOT: dir },
+    );
+    assert.notEqual(result.code, 0);
+    assert.match(result.stderr, /already exists|refuse/i);
+
+    // File untouched.
+    const after = await readFile(target, 'utf8');
+    assert.equal(after, 'ORIGINAL CONTENT\n');
   });
 });
