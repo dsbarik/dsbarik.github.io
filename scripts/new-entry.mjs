@@ -65,12 +65,120 @@ export async function nextOrder(dirAbsPath) {
   return max + 1;
 }
 
+// --- Template helpers ---
+
+function quote(s) {
+  return `"${s.replace(/"/g, '\\"')}"`;
+}
+
+function projectTpl({ name, order }) {
+  return `---
+title: ${quote(name)}
+shortDescription: "TODO: one-sentence summary"
+association: "TODO: e.g. Personal Project"
+timeFrame: "TODO: e.g. Jan 2026 – Mar 2026"
+role: "TODO: e.g. ML Engineer"
+techStack: ["TODO: tech", "TODO: tech"]
+featuredImage: ""
+githubUrl: ""
+liveUrl: ""
+isPublished: true
+isFeatured: false
+order: ${order}
+---
+
+## Overview
+
+TODO: one-paragraph project summary.
+
+## Problem Statement
+
+TODO: what problem does this solve?
+
+## Approach & Methodology
+
+TODO: - bullet
+TODO: - bullet
+
+## Key Results
+
+TODO: - **metric** description
+
+## Technical Details
+
+TODO: implementation notes.
+
+## Key Learnings
+
+TODO: takeaways.
+`;
+}
+
+function experienceTpl({ name, order }) {
+  return `---
+position: ${quote(name)}
+company: "TODO: Company"
+location: "TODO: Location"
+startDate: "TODO: 2025-06"
+endDate: "TODO: 2025-08"
+isCurrent: false
+type: "experience"
+order: ${order}
+---
+
+- TODO: achievement with quantified impact
+- TODO: achievement
+`;
+}
+
+function educationTpl({ name, order }) {
+  return `---
+degree: ${quote(name)}
+institution: "TODO: Institution"
+location: "TODO: Location"
+startDate: "TODO: 2021"
+endDate: "TODO: 2023"
+isCurrent: false
+order: ${order}
+---
+
+`;
+}
+
+function publicationTpl({ name, order }) {
+  return `---
+title: ${quote(name)}
+venue: "TODO: e.g. Kaggle / arXiv / Conference"
+pubType: "other"
+date: "TODO: 2026-03"
+url: ""
+description: "TODO: one-sentence description."
+order: ${order}
+---
+
+`;
+}
+
+function certificationTpl({ name, order }) {
+  return `---
+name: ${quote(name)}
+issuer: "TODO: Issuer"
+date: "TODO: 2026-03"
+credentialUrl: ""
+credentialId: ""
+description: "TODO: one-sentence description."
+order: ${order}
+---
+
+`;
+}
+
 export const COLLECTIONS = {
-  project: { dir: 'projects', titleField: 'title', template: () => '' },
-  experience: { dir: 'experience', titleField: 'position', template: () => '' },
-  education: { dir: 'education', titleField: 'degree', template: () => '' },
-  publication: { dir: 'publications', titleField: 'title', template: () => '' },
-  certification: { dir: 'certifications', titleField: 'name', template: () => '' },
+  project: { dir: 'projects', titleField: 'title', template: projectTpl },
+  experience: { dir: 'experience', titleField: 'position', template: experienceTpl },
+  education: { dir: 'education', titleField: 'degree', template: educationTpl },
+  publication: { dir: 'publications', titleField: 'title', template: publicationTpl },
+  certification: { dir: 'certifications', titleField: 'name', template: certificationTpl },
 };
 
 function usage(stream) {
