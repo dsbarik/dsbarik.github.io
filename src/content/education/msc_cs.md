@@ -7,3 +7,5 @@ endDate: "2026"
 isCurrent: false
 order: 3
 ---
+
+CGPA: 9.18/10

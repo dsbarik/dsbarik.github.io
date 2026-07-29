@@ -13,11 +13,12 @@ const slug = project.id.replace(/\.md$/, '');
 const href = `${import.meta.env.BASE_URL}projects/${slug}`;
 ---
 
-<article
+<a
+  href={href}
   class="reveal group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-all hover:-translate-y-2 hover:border-[var(--color-primary)] hover:shadow-2xl"
 >
   <!-- Image -->
-  <a href={href} class="relative block aspect-video overflow-hidden bg-gradient-to-br from-[var(--color-primary)]/30 to-[var(--color-secondary)]/30">
+  <div class="relative block aspect-video overflow-hidden bg-gradient-to-br from-[var(--color-primary)]/30 to-[var(--color-secondary)]/30">
     {
       featuredImage ? (
         <img
@@ -32,7 +33,7 @@ const href = `${import.meta.env.BASE_URL}projects/${slug}`;
       )
     }
     <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
-  </a>
+  </div>
 
   <!-- Content -->
   <div class="flex flex-1 flex-col p-6">
@@ -47,10 +48,8 @@ const href = `${import.meta.env.BASE_URL}projects/${slug}`;
       }
     </div>
 
-    <h3 class="mb-2 text-xl font-bold text-[var(--color-text)]">
-      <a href={href} class="transition-colors hover:text-[var(--color-primary)]">
-        {title}
-      </a>
+    <h3 class="mb-2 text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)]">
+      {title}
     </h3>
 
     {
@@ -79,15 +78,12 @@ const href = `${import.meta.env.BASE_URL}projects/${slug}`;
       )
     }
 
-    <a
-      href={href}
-      class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] transition-all hover:gap-3"
-    >
-      Read Case Study
+    <span class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] transition-all group-hover:gap-3">
+      Read More
       <i class="fas fa-arrow-right text-xs"></i>
-    </a>
+    </span>
   </div>
-</article>
+</a>
 
 <style>
   .line-clamp-3 {

@@ -7,3 +7,5 @@ endDate: "2023"
 isCurrent: false
 order: 2
 ---
+
+CGPA: 7.22/10

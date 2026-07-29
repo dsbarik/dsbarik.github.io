@@ -19,10 +19,18 @@ const isLeft = index % 2 === 0;
 
 <div class={`relative flex md:items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
   <!-- Card -->
-  <div class={`md:w-1/2 ${isLeft ? 'md:pr-12 text-left' : 'md:pl-12 md:text-right'} pl-12 md:pl-0`}>
+  <div class={`md:w-1/2 ${isLeft ? 'md:pr-12 text-left' : 'md:pl-12'} pl-12 md:pl-0`}>
     <div
       class="reveal group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-xl"
     >
+      <!-- Date badge (mobile: inside card, at top) -->
+      <div class="md:hidden mb-2">
+        <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-text-secondary)]">
+          <i class="far fa-calendar-alt mr-1"></i>
+          {dateRange}
+        </span>
+      </div>
+
       <span
         class={`inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${kind === 'experience' ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)]' : 'bg-[var(--color-secondary)]/15 text-[var(--color-secondary)]'}`}
       >

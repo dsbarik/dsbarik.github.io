@@ -18,11 +18,11 @@
 
   "profile": {
     "name": "Dibya Sampad Barik",
-    "title": "AI/ML Engineer & Data Scientist",
-    "bio": "AI/ML Engineer and Data Scientist passionate about building intelligent systems that solve real-world problems. I specialize in machine learning, deep learning, and turning data into actionable insights.",
-    "about": "I'm a data-driven problem solver with a strong foundation in machine learning, deep learning, and statistical analysis. My journey in AI/ML began with curiosity about how machines can learn from data, and has evolved into building end-to-end ML pipelines — from data wrangling to model deployment.\n\nI love working at the intersection of research and engineering, experimenting with the latest in NLP, computer vision, and predictive modeling. When I'm not training models, you'll find me exploring Kaggle competitions, contributing to open source, or writing about what I learn.",
+    "title": "AI/ML Engineer",
+    "bio": "AI/ML Engineer with experience building production-oriented machine learning systems, LLM applications, evaluation pipelines, and scalable inference APIs.",
+    "about": "I build production-oriented machine learning systems with a focus on LLM applications, evaluation pipelines, and scalable inference APIs. My work spans LangGraph-based agentic workflows, RAG systems for scientific documents, quantum-classical hybrid models, and full-stack ML deployment with FastAPI and Docker.\n\nI hold an M.Sc. in Computer Science (Big Data Analytics) from Central University of Rajasthan and an M.Sc. in Mathematics from Central University of Jharkhand. When I am not training models or building pipelines, you will find me competing on Kaggle (Kaggle Master in Notebooks) or exploring new research in NLP and computer vision.",
     "email": "barikdibyasampad@gmail.com",
-    "photo": "/images/profile.svg",
+    "photo": "/images/profile.png",
     "resume": "/resume.pdf",
     "location": "India",
     "social": {
@@ -34,10 +34,11 @@
     "highlights": [
       "Machine Learning",
       "Deep Learning",
-      "Data Science",
+      "LLMs & RAG",
       "NLP",
       "Computer Vision",
-      "Python"
+      "Python",
+      "Quantum ML"
     ]
   },
 
@@ -45,18 +46,33 @@
     {
       "name": "Programming Languages",
       "icon": "fas fa-code",
-      "skills": ["Python", "SQL", "R", "MATLAB", "C++"]
+      "skills": ["Python", "C++", "SQL", "MATLAB", "R"]
     },
     {
-      "name": "Machine Learning & Deep Learning",
+      "name": "AI & Machine Learning",
       "icon": "fas fa-brain",
       "skills": [
-        "Scikit-learn",
-        "TensorFlow",
         "PyTorch",
-        "Keras",
+        "TensorFlow",
+        "Scikit-learn",
         "XGBoost",
-        "Transformers (HuggingFace)"
+        "CatBoost",
+        "Transformers",
+        "Hugging Face",
+        "PennyLane"
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "icon": "fas fa-robot",
+      "skills": [
+        "LLMs",
+        "LangGraph",
+        "LangChain",
+        "LlamaIndex",
+        "RAG",
+        "Agentic AI",
+        "Prompt Engineering"
       ]
     },
     {
@@ -72,19 +88,27 @@
       ]
     },
     {
-      "name": "Tools & Platforms",
-      "icon": "fas fa-tools",
-      "skills": ["Git", "Docker", "Linux", "VS Code", "Google Colab", "Kaggle"]
+      "name": "Data & Infrastructure",
+      "icon": "fas fa-server",
+      "skills": [
+        "FastAPI",
+        "Docker",
+        "ChromaDB",
+        "FAISS",
+        "SQLite",
+        "Git",
+        "Linux"
+      ]
     },
     {
-      "name": "Cloud & Deployment",
-      "icon": "fas fa-cloud",
-      "skills": ["AWS", "Streamlit", "Flask", "FastAPI", "HuggingFace Spaces"]
-    },
-    {
-      "name": "Databases",
-      "icon": "fas fa-database",
-      "skills": ["MySQL", "PostgreSQL", "MongoDB", "SQLite"]
+      "name": "Domains",
+      "icon": "fas fa-flask",
+      "skills": [
+        "NLP",
+        "Computer Vision",
+        "Recommendation Systems",
+        "Quantum ML"
+      ]
     }
   ]
 }
