@@ -34,3 +34,9 @@ thoughts/
 
 # Brainstorming companion
 .superpowers/
+
+# Plans & specs (local workflow artifacts)
+docs/superpowers/
+
+# Dev notes
+TODO.md

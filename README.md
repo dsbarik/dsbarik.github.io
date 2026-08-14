@@ -53,27 +53,26 @@ Portfolio/
 │   └── images/
 │       ├── profile.svg            # Your profile photo
 │       └── projects/             # Project screenshots
-├── src/
-│   ├── content/                   # All editable content (Markdown files)
-│   │   ├── projects/              # Each .md = one case study
-│   │   ├── publications/
-│   │   ├── certifications/
-│   │   ├── experience/
-│   │   └── education/
-│   ├── data/
-│   │   └── siteConfig.json        # ⭐ ALL personal info (profile, skills, socials, section toggles)
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── components/                # All UI components
-│   ├── pages/
-│   │   ├── index.astro            # Homepage (all sections)
-│   │   └── projects/
-│   │       └── [...slug].astro     # Case study detail page
-│   ├── styles/
-│   │   └── global.css             # Tailwind + theme variables + animations
-│   └── utils/
-│       └── asset.ts               # Helper for BASE_URL prefixing
-└── TODO.md                        # Remaining tasks & dev notes
+└── src/
+    ├── content/                   # All editable content (Markdown files)
+    │   ├── projects/              # Each .md = one case study
+    │   ├── publications/
+    │   ├── certifications/
+    │   ├── experience/
+    │   └── education/
+    ├── data/
+    │   └── siteConfig.json        # ⭐ ALL personal info (profile, skills, socials, section toggles)
+    ├── layouts/
+    │   └── Layout.astro
+    ├── components/                # All UI components
+    ├── pages/
+    │   ├── index.astro            # Homepage (all sections)
+    │   └── projects/
+    │       └── [...slug].astro     # Case study detail page
+    ├── styles/
+    │   └── global.css             # Tailwind + theme variables + animations
+    └── utils/
+        └── asset.ts               # Helper for BASE_URL prefixing
 ```
 
 ## ✏️ Editing Content
