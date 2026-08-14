@@ -18,6 +18,8 @@ type TimelineEntry = {
   /** Astro component rendering the entry's markdown body (Astro 5 has no compiledContent()). */
   Content?: any;
   start: string;
+  end?: string;
+  isCurrent?: boolean;
   order: number;
 };
 
@@ -62,6 +64,8 @@ const entries: TimelineEntry[] = [
         ),
         Content,
         start: e.data.startDate,
+        end: e.data.endDate,
+        isCurrent: e.data.isCurrent,
         order: e.data.order,
       };
     })
@@ -82,14 +86,30 @@ const entries: TimelineEntry[] = [
         ),
         Content,
         start: e.data.startDate,
+        end: e.data.endDate,
+        isCurrent: e.data.isCurrent,
         order: e.data.order,
       };
     })
   )),
 ];
 
-// Sort newest first so the most recent entry is at the top
-entries.sort((a, b) => b.start.localeCompare(a.start) || a.order - b.order);
+// Ongoing entries pin to the top; everything else is newest-end-date first.
+// Year-only end dates ("2023") mean end-of-year, so pad to "2023-12" to compare
+// correctly against month-precision dates ("2025-08") — without the pad, the
+// shorter string sorts lower. Start dates need no pad: year-only means
+// start-of-year, which prefix ordering already gives.
+function endKey(entry: TimelineEntry): string {
+  if (entry.isCurrent || !entry.end) return '9999-12';
+  return /^\d{4}$/.test(entry.end) ? `${entry.end}-12` : entry.end;
+}
+
+entries.sort(
+  (a, b) =>
+    endKey(b).localeCompare(endKey(a)) ||
+    b.start.localeCompare(a.start) ||
+    a.order - b.order
+);
 ---
 
 <section id="timeline" class="border-y border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-6 py-24">
