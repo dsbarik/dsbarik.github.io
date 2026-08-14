@@ -18,19 +18,19 @@ const socials = [
   id="home"
   class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-20"
 >
-  <!-- Static two-color glow background -->
-  <div class="hero-glow pointer-events-none absolute inset-0 -z-10"></div>
+  <!-- Terminal grid background -->
+  <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
 
   <div class="mx-auto max-w-4xl text-center">
     <!-- Status badge -->
     <div
-      class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 text-sm font-mono text-[var(--color-text-secondary)]"
+      class="reveal mb-6 inline-flex items-center gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 text-sm font-mono text-[var(--color-text-secondary)]"
     >
       <span class="relative flex h-2 w-2">
         <span
-          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"
+          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-primary)] opacity-75"
         ></span>
-        <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-primary)]"></span>
       </span>
       Open to opportunities
     </div>
@@ -40,7 +40,7 @@ const socials = [
       class="reveal font-display text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl"
       style="transition-delay: 0.1s;"
     >
-      Hi, I'm <span class="text-[var(--color-text)]">{profile.name}</span>
+      <span class="prompt">&gt;</span> {profile.name}<span class="cursor-blink text-[var(--color-primary)]">▍</span>
     </h1>
 
     <!-- Title -->
@@ -56,6 +56,7 @@ const socials = [
       class="reveal mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-muted)]"
       style="transition-delay: 0.3s;"
     >
+      <span class="prompt">$ cat bio.txt</span><br />
       {profile.bio}
     </p>
 
@@ -67,14 +68,14 @@ const socials = [
       <a
         href={assetUrl(profile.resume)}
         download
-        class="group inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-6 py-3 font-semibold font-mono text-[var(--color-bg)] shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+        class="group inline-flex items-center gap-2 rounded-sm bg-[var(--color-primary)] px-6 py-3 font-semibold font-mono text-[var(--color-bg)] transition-all hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-secondary)]"
       >
         <i class="fas fa-download transition-transform group-hover:translate-y-0.5"></i>
         Download Resume
       </a>
       <a
         href={`mailto:${profile.email}`}
-        class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-primary)] bg-[var(--color-primary)]/10 px-6 py-3 font-semibold font-mono text-[var(--color-primary)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-primary)]/20"
+        class="inline-flex items-center gap-2 rounded-sm border border-[var(--color-primary)] bg-[var(--color-primary)]/10 px-6 py-3 font-semibold font-mono text-[var(--color-primary)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-primary)]/20"
       >
         <i class="fas fa-envelope"></i>
         Get In Touch
@@ -91,7 +92,7 @@ const socials = [
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              class="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              class="flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
             >
               <i class={`${social.icon} text-lg`} />
             </a>

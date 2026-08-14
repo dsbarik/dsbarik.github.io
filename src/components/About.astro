@@ -6,9 +6,7 @@ import { assetUrl } from '../utils/asset';
 <section id="about" class="px-6 py-24">
   <div class="mx-auto max-w-5xl">
     <div class="reveal mb-12 text-center">
-      <p class="mb-2 font-mono text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-        Get to know me
-      </p>
+      <p class="prompt mb-2 text-sm font-semibold">$ whoami</p>
       <h2 class="text-4xl font-extrabold font-display text-[var(--color-text)]">About Me</h2>
     </div>
 
@@ -17,11 +15,11 @@ import { assetUrl } from '../utils/asset';
       <div class="reveal md:col-span-2" style="transition-delay: 0.1s;">
         <div class="relative mx-auto max-w-xs">
           <div
-            class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] opacity-30 blur-2xl"
+            class="absolute -inset-3 rounded-sm bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] opacity-30 blur-2xl"
           >
           </div>
           <div
-            class="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)]"
+            class="relative overflow-hidden rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)]"
           >
             <img
               src={assetUrl(profile.photo)}
@@ -43,7 +41,7 @@ import { assetUrl } from '../utils/asset';
         <div class="reveal mt-8 flex flex-wrap gap-2" style="transition-delay: 0.3s;">
           {
             profile.highlights.map((h) => (
-              <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 text-sm font-medium text-[var(--color-text-secondary)]">
+              <span class="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] px-4 py-1.5 font-mono text-sm font-medium text-[var(--color-text-secondary)]">
                 {h}
               </span>
             ))

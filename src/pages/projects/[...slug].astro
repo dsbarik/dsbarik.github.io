@@ -57,19 +57,19 @@ const hasMeta = association || timeFrame || role;
             hasMeta && (
               <div class="mt-6 grid gap-3 sm:grid-cols-3">
                 {association && (
-                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                  <div class="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
                     <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Association</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{association}</p>
                   </div>
                 )}
                 {timeFrame && (
-                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                  <div class="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
                     <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Time Frame</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{timeFrame}</p>
                   </div>
                 )}
                 {role && (
-                  <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
+                  <div class="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
                     <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Role</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{role}</p>
                   </div>
@@ -82,7 +82,7 @@ const hasMeta = association || timeFrame || role;
         <!-- Featured image -->
         {
           featuredImage && (
-            <div class="reveal mb-10 overflow-hidden rounded-2xl border border-[var(--color-border)]">
+            <div class="reveal mb-10 overflow-hidden rounded-sm border border-[var(--color-border)]">
               <img src={assetUrl(featuredImage)} alt={title} class="w-full object-cover" />
             </div>
           )
@@ -97,10 +97,12 @@ const hasMeta = association || timeFrame || role;
         {
           techStack.length > 0 && (
             <div class="reveal mb-10">
-              <h2 class="mb-4 text-xl font-bold text-[var(--color-text)]">Tech Stack</h2>
+              <h2 class="mb-4 font-display text-xl font-bold text-[var(--color-text)]">
+                <span class="prompt">$</span> tech --stack
+              </h2>
               <div class="flex flex-wrap gap-2">
                 {techStack.map((tech) => (
-                  <span class="rounded-lg bg-[var(--color-primary)]/10 px-3 py-1.5 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)]/20">
+                  <span class="rounded-sm bg-[var(--color-primary)]/10 px-3 py-1.5 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)]/20">
                     {tech}
                   </span>
                 ))}
@@ -118,7 +120,7 @@ const hasMeta = association || timeFrame || role;
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] px-5 py-2.5 font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                  class="inline-flex items-center gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] px-5 py-2.5 font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                 >
                   <i class="fab fa-github" />
                   View Code
@@ -129,7 +131,7 @@ const hasMeta = association || timeFrame || role;
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] text-[var(--color-bg)] font-mono px-5 py-2.5 font-semibold shadow-lg transition-all hover:-translate-y-0.5"
+                  class="inline-flex items-center gap-2 rounded-sm bg-[var(--color-primary)] text-[var(--color-bg)] font-mono px-5 py-2.5 font-semibold transition-all hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--color-secondary)]"
                 >
                   <i class="fas fa-external-link-alt" />
                   Live Demo

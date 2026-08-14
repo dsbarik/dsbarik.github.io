@@ -7,13 +7,23 @@ const base = import.meta.env.BASE_URL;
 const { sections } = siteConfig;
 
 const navLinks = [
-  { label: 'Home', href: `${base}`, show: true },
-  { label: 'About', href: `${base}#about`, show: sections.about },
-  { label: 'Projects', href: `${base}#projects`, show: sections.projects },
-  { label: 'Skills', href: `${base}#skills`, show: sections.skills },
-  { label: 'Publications', href: `${base}#publications`, show: sections.publications },
-  { label: 'Contact', href: `${base}#contact`, show: sections.contact },
+  { id: 'home', label: 'Home', show: true },
+  { id: 'about', label: 'About', show: sections.about },
+  { id: 'timeline', label: 'Timeline', show: sections.timeline },
+  { id: 'projects', label: 'Projects', show: sections.projects },
+  { id: 'skills', label: 'Skills', show: sections.skills },
+  { id: 'certifications', label: 'Certs', show: sections.certifications },
+  { id: 'contact', label: 'Contact', show: sections.contact },
 ].filter((link) => link.show);
+
+// Node graph: nodes spaced evenly along x, alternating y to read as a network line, not a menu.
+const n = navLinks.length;
+const nodes = navLinks.map((link, i) => ({
+  ...link,
+  x: n === 1 ? 50 : (i / (n - 1)) * 100,
+  y: i % 2 === 0 ? 30 : 70,
+}));
+const polylinePoints = nodes.map((node) => `${node.x},${node.y}`).join(' ');
 ---
 
 <nav
@@ -23,22 +33,40 @@ const navLinks = [
 >
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
     <!-- Logo -->
-    <a href={base} class="text-xl font-extrabold font-display text-[var(--color-primary)] transition-transform hover:scale-105">
+    <a href={base} class="shrink-0 text-xl font-extrabold font-display text-[var(--color-primary)] transition-transform hover:scale-105">
       {profile.name.split(' ')[0]}<span class="text-[var(--color-secondary)]">.</span>
     </a>
 
-    <!-- Desktop nav -->
-    <div class="hidden items-center gap-8 md:flex">
+    <!-- Desktop nav: node-graph -->
+    <div class="relative mx-8 hidden h-12 flex-1 md:block">
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polyline
+          points={polylinePoints}
+          fill="none"
+          stroke="var(--color-border)"
+          stroke-width="1.5"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
       {
-        navLinks.map((link) => (
+        nodes.map((node) => (
           <a
-            href={link.href}
-            class="nav-link relative text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
+            href={`${base}#${node.id}`}
+            data-section={node.id}
+            class="nav-node absolute flex h-6 w-6 items-center justify-center"
+            style={`left:${node.x}%; top:${node.y}%; transform: translate(-50%, -50%);`}
+            aria-label={node.label}
           >
-            {link.label}
+            <span class="node-dot block" />
+            <span class="node-label absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] px-2 py-0.5 font-mono text-xs text-[var(--color-text-secondary)]">
+              {node.label}
+            </span>
           </a>
         ))
       }
+    </div>
+
+    <div class="hidden shrink-0 md:block">
       <ThemeToggle />
     </div>
 
@@ -49,10 +77,9 @@ const navLinks = [
         id="mobile-menu-btn"
         type="button"
         aria-label="Toggle menu"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-primary)]"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--color-border)] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-primary)]"
       >
-        <i class="fas fa-bars" id="menu-icon-open"></i>
-        <i class="fas fa-times hidden" id="menu-icon-close"></i>
+        <i class="fas fa-bars" id="menu-icon"></i>
       </button>
     </div>
   </div>
@@ -66,8 +93,8 @@ const navLinks = [
       {
         navLinks.map((link) => (
           <a
-            href={link.href}
-            class="mobile-nav-link rounded-lg px-3 py-2 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)]"
+            href={`${base}#${link.id}`}
+            class="mobile-nav-link rounded-sm px-3 py-2 font-mono text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-primary)]"
           >
             {link.label}
           </a>
@@ -77,42 +104,25 @@ const navLinks = [
   </div>
 </nav>
 
-<style>
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-    transition: width 0.3s ease;
-  }
-  .nav-link:hover::after {
-    width: 100%;
-  }
-</style>
-
 <script is:inline>
   (function () {
     const btn = document.getElementById('mobile-menu-btn');
     const menu = document.getElementById('mobile-menu');
-    const openIcon = document.getElementById('menu-icon-open');
-    const closeIcon = document.getElementById('menu-icon-close');
+    const icon = document.getElementById('menu-icon');
 
-    btn?.addEventListener('click', () => {
-      menu?.classList.toggle('hidden');
-      openIcon?.classList.toggle('hidden');
-      closeIcon?.classList.toggle('hidden');
-    });
+    // FontAwesome's `.fas { display: inline-block }` beats Tailwind's `hidden`,
+    // so swap the icon glyph class instead of toggling visibility.
+    const setOpen = (open) => {
+      menu?.classList.toggle('hidden', !open);
+      icon?.classList.toggle('fa-bars', !open);
+      icon?.classList.toggle('fa-times', open);
+    };
+
+    btn?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden')));
 
     // Close mobile menu when a link is clicked
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        menu?.classList.add('hidden');
-        openIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
-      });
+      link.addEventListener('click', () => setOpen(false));
     });
 
     // Navbar shadow on scroll
@@ -123,6 +133,29 @@ const navLinks = [
       } else {
         navbar?.style.setProperty('box-shadow', 'none');
       }
+    });
+
+    // Node-graph scroll-spy: highlight the node for the section crossing viewport center.
+    // Deferred to DOMContentLoaded — this script runs mid-parse, before the sections exist.
+    document.addEventListener('DOMContentLoaded', () => {
+      const navNodes = document.querySelectorAll('.nav-node');
+      const sectionEls = Array.from(navNodes)
+        .map((node) => document.getElementById(node.dataset.section))
+        .filter(Boolean);
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navNodes.forEach((node) => {
+                node.classList.toggle('active', node.dataset.section === entry.target.id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      );
+      sectionEls.forEach((el) => spyObserver.observe(el));
     });
   })();
 </script>

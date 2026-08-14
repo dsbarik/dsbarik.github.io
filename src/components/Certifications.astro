@@ -12,9 +12,7 @@ const certifications = (await getCollection('certifications')).sort(
 >
   <div class="mx-auto max-w-5xl">
     <div class="reveal mb-12 text-center">
-      <p class="mb-2 font-mono text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-        Continuous learning
-      </p>
+      <p class="prompt mb-2 text-sm font-semibold">&gt; ./certifications --verify</p>
       <h2 class="text-4xl font-extrabold font-display text-[var(--color-text)]">Certifications & Courses</h2>
     </div>
 
@@ -30,10 +28,10 @@ const certifications = (await getCollection('certifications')).sort(
                   href={credentialUrl || undefined}
                   target={credentialUrl ? '_blank' : undefined}
                   rel={credentialUrl ? 'noopener noreferrer' : undefined}
-                  class="reveal group flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-lg"
+                  class="terminal-card reveal group flex h-full flex-col border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
                   style={`transition-delay: ${index * 0.05}s;`}
                 >
-                <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-secondary)]/20 to-[var(--color-primary)]/20 text-[var(--color-secondary)]">
+                <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-sm bg-gradient-to-br from-[var(--color-secondary)]/20 to-[var(--color-primary)]/20 text-[var(--color-secondary)]">
                   <i class="fas fa-certificate text-2xl" />
                 </div>
                 <h3 class="font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-primary)]">
@@ -66,7 +64,7 @@ const certifications = (await getCollection('certifications')).sort(
           })}
         </div>
       ) : (
-        <div class="reveal rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-16 text-center">
+        <div class="reveal rounded-sm border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-16 text-center">
           <i class="fas fa-certificate mb-4 text-4xl text-[var(--color-text-muted)]" />
           <p class="text-[var(--color-text-muted)]">No certifications yet.</p>
         </div>

@@ -25,9 +25,7 @@ const typeLabels: Record<string, string> = {
 <section id="publications" class="px-6 py-24">
   <div class="mx-auto max-w-5xl">
     <div class="reveal mb-12 text-center">
-      <p class="mb-2 font-mono text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-        Research & writing
-      </p>
+      <p class="prompt mb-2 text-sm font-semibold">&gt; ./publications --list</p>
       <h2 class="text-4xl font-extrabold font-display text-[var(--color-text)]">Publications & Work</h2>
     </div>
 
@@ -42,15 +40,15 @@ const typeLabels: Record<string, string> = {
                 href={url || undefined}
                 target={url ? '_blank' : undefined}
                 rel={url ? 'noopener noreferrer' : undefined}
-                class="reveal group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 transition-all hover:border-[var(--color-primary)] hover:shadow-lg"
+                class="terminal-card reveal group flex items-start gap-4 border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6"
                 style={`transition-delay: ${index * 0.05}s;`}
               >
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-secondary)]/20 text-[var(--color-primary)]">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-gradient-to-br from-[var(--color-primary)]/20 to-[var(--color-secondary)]/20 text-[var(--color-primary)]">
                   <i class={`${typeIcons[pubType] || typeIcons.other} text-xl`} />
                 </span>
                 <div class="flex-1">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="rounded-md bg-[var(--color-primary)]/10 px-2 py-0.5 text-xs font-medium text-[var(--color-primary)]">
+                    <span class="rounded-sm bg-[var(--color-primary)]/10 px-2 py-0.5 text-xs font-medium text-[var(--color-primary)]">
                       {typeLabels[pubType] || 'Publication'}
                     </span>
                     {venue && <span class="text-xs text-[var(--color-text-muted)]">{venue}</span>}
@@ -71,7 +69,7 @@ const typeLabels: Record<string, string> = {
           })}
         </div>
       ) : (
-        <div class="reveal rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-16 text-center">
+        <div class="reveal rounded-sm border border-dashed border-[var(--color-border)] bg-[var(--color-bg-card)] py-16 text-center">
           <i class="fas fa-file-lines mb-4 text-4xl text-[var(--color-text-muted)]" />
           <p class="text-[var(--color-text-muted)]">No publications yet.</p>
         </div>

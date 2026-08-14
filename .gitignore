@@ -40,3 +40,6 @@ docs/superpowers/
 
 # Dev notes
 TODO.md
+
+# Claude Code local config
+.claude/
