@@ -23,10 +23,10 @@ const socials = [
         <div class="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[var(--color-primary)] opacity-10 blur-3xl"></div>
       </div>
 
-      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+      <p class="mb-2 font-mono text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
         Get in touch
       </p>
-      <h2 class="text-4xl font-extrabold gradient-text-2">Let's Connect</h2>
+      <h2 class="text-4xl font-extrabold font-display text-[var(--color-text)]">Let's Connect</h2>
       <p class="mx-auto mt-4 max-w-xl text-lg text-[var(--color-text-secondary)]">
         I'm always open to discussing new opportunities, collaborations, or just chatting about AI/ML.
         Feel free to reach out!
@@ -36,7 +36,7 @@ const socials = [
       <div class="mt-8">
         <a
           href={`mailto:${profile.email}`}
-          class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-8 py-3.5 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
+          class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-8 py-3.5 font-semibold text-[var(--color-bg)] font-mono shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
         >
           <i class="fas fa-paper-plane"></i>
           {profile.email}

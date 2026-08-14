@@ -48,7 +48,7 @@ const hasMeta = association || timeFrame || role;
 
         <!-- Header -->
         <header class="reveal mb-8">
-          <h1 class="text-4xl font-extrabold leading-tight gradient-text-2 sm:text-5xl">
+          <h1 class="text-4xl font-extrabold leading-tight font-display text-[var(--color-text)] sm:text-5xl">
             {title}
           </h1>
 
@@ -58,19 +58,19 @@ const hasMeta = association || timeFrame || role;
               <div class="mt-6 grid gap-3 sm:grid-cols-3">
                 {association && (
                   <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
-                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Association</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Association</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{association}</p>
                   </div>
                 )}
                 {timeFrame && (
                   <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
-                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Time Frame</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Time Frame</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{timeFrame}</p>
                   </div>
                 )}
                 {role && (
                   <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4">
-                    <p class="text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Role</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">Role</p>
                     <p class="mt-1 font-semibold text-[var(--color-text)]">{role}</p>
                   </div>
                 )}
@@ -100,7 +100,7 @@ const hasMeta = association || timeFrame || role;
               <h2 class="mb-4 text-xl font-bold text-[var(--color-text)]">Tech Stack</h2>
               <div class="flex flex-wrap gap-2">
                 {techStack.map((tech) => (
-                  <span class="rounded-lg bg-gradient-to-br from-[var(--color-primary)]/15 to-[var(--color-secondary)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)]/20">
+                  <span class="rounded-lg bg-[var(--color-primary)]/10 px-3 py-1.5 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)]/20">
                     {tech}
                   </span>
                 ))}
@@ -129,7 +129,7 @@ const hasMeta = association || timeFrame || role;
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-5 py-2.5 font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5"
+                  class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] text-[var(--color-bg)] font-mono px-5 py-2.5 font-semibold shadow-lg transition-all hover:-translate-y-0.5"
                 >
                   <i class="fas fa-external-link-alt" />
                   Live Demo

@@ -25,7 +25,7 @@ const isLeft = index % 2 === 0;
     >
       <!-- Date badge (mobile: inside card, at top) -->
       <div class="md:hidden mb-2">
-        <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-text-secondary)]">
+        <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-0.5 text-xs font-mono font-medium text-[var(--color-text-secondary)]">
           <i class="far fa-calendar-alt mr-1"></i>
           {dateRange}
         </span>
@@ -77,7 +77,7 @@ const isLeft = index % 2 === 0;
 
   <!-- Date badge (opposite side on desktop) -->
   <div class={`hidden md:block md:w-1/2 ${isLeft ? 'md:pl-12 text-left' : 'md:pr-12 text-right'}`}>
-    <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-3 py-1 text-sm font-medium text-[var(--color-text-secondary)]">
+    <span class="inline-block rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-3 py-1 text-sm font-mono font-medium text-[var(--color-text-secondary)]">
       <i class="far fa-calendar-alt mr-1.5"></i>
       {dateRange}
     </span>
