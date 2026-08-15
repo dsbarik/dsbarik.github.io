@@ -2,7 +2,7 @@
 
 A modern portfolio website built with **Astro**, **Tailwind CSS**, and **TypeScript** — deployed free on GitHub Pages.
 
-**Live site:** [dsbarik.github.io/portfolio](https://dsbarik.github.io/portfolio/)
+**Live site:** [dsbarik.github.io](https://dsbarik.github.io/)
 
 ## ✨ Features
 
@@ -23,7 +23,7 @@ A modern portfolio website built with **Astro**, **Tailwind CSS**, and **TypeScr
 # Install dependencies
 npm install
 
-# Start dev server (live reload at http://localhost:4321/portfolio/)
+# Start dev server (live reload at http://localhost:4321/)
 npm run dev
 
 # Build static site to dist/
@@ -41,7 +41,7 @@ npm test
 ```
 Portfolio/
 ├── .github/workflows/deploy.yml  # GitHub Actions → GitHub Pages
-├── astro.config.mjs               # Astro config (base path, Tailwind)
+├── astro.config.mjs               # Astro config (site URL, Tailwind)
 ├── package.json
 ├── tsconfig.json
 ├── scripts/
@@ -86,7 +86,7 @@ There are **two kinds** of content:
 
 ### Option 1: Edit on GitHub (recommended)
 
-1. Go to [github.com/dsbarik/portfolio](https://github.com/dsbarik/portfolio)
+1. Go to [github.com/dsbarik/dsbarik.github.io](https://github.com/dsbarik/dsbarik.github.io)
 2. Navigate to the file you want to edit (e.g. `src/content/projects/`)
 3. Click the **pencil icon** ✏️ on any `.md` file
 4. Edit, add a commit message, and click **Commit changes**
@@ -157,7 +157,7 @@ Edit **ONE file** — `src/data/siteConfig.json`:
 | Colors / theme | CSS variables in `src/styles/global.css` (`:root` and `.dark`) |
 | Font | Change the Google Fonts link in `src/layouts/Layout.astro` and `$font-sans` in `global.css` |
 | Site sections order | Reorder the component imports in `src/pages/index.astro` |
-| Deployment URL | `site` and `base` in `astro.config.mjs` |
+| Deployment URL | `site` in `astro.config.mjs` |
 
 ## 🔄 Deployment
 
@@ -167,7 +167,7 @@ Pushing to `main` triggers GitHub Actions automatically:
 Push → GitHub Actions (npm ci + npm run build) → Deploy dist/ to GitHub Pages
 ```
 
-Site appears at: https://dsbarik.github.io/portfolio/
+Site appears at: https://dsbarik.github.io/
 
 ## 📋 Tech Stack
 

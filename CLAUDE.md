@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev              # dev server, http://localhost:4321/portfolio/
+npm run dev              # dev server, http://localhost:4321/
 npm run build             # build to dist/
 npm run preview           # preview built site
 npm test                  # node --test scripts/**/*.test.mjs (scaffolder tests)
@@ -28,6 +28,8 @@ Astro static site, deployed to GitHub Pages via `.github/workflows/deploy.yml` o
 
 **Timeline:** `experience` and `education` entries are merged and sorted together chronologically (see `Timeline.astro` / `TimelineItem.astro`) — ordering is by end date, with ongoing (`isCurrent`) entries pinned to top.
 
-**Assets:** always reference images/paths through `src/utils/asset.ts`'s BASE_URL helper, since the site is served under a `/portfolio/` base path (set in `astro.config.mjs`), not from root.
+**Assets:** always reference images/paths through `src/utils/asset.ts`'s BASE_URL helper. Astro does not apply `base` to raw strings from data files or markdown frontmatter, so the helper is what keeps those paths correct if the site ever moves off the root domain.
+
+**Deployment:** the site is the GitHub user site — repo `dsbarik/dsbarik.github.io`, served at `https://dsbarik.github.io/` from the root (no `base` in `astro.config.mjs`).
 
 **Theme:** CSS variables in `src/styles/global.css` (`:root` and `.dark`) drive dark/light theme; toggled by `ThemeToggle.astro`, persisted in localStorage.
