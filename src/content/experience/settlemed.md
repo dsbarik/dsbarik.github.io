@@ -17,8 +17,6 @@ order: 2
 - **Careful logging**[^logs] that still helps when something breaks.
 - Automated tests.
 
-I also integrate teammates' features into the main codebase.
-
 [^outputs]: Every answer points back to where it came from.
 [^speed]: Model calls run side by side instead of one after another.
 [^logs]: Sensitive data stays out of the logs.
