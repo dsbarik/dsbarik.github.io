@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+
+const home = import.meta.env.BASE_URL;
+---
+
+<Site title="Page not found" look="pipeline">
+  <div class="wrap">
+    <h1>Nothing at this address.</h1>
+    <p>It may have moved when the site was rebuilt.</p>
+    <ul>
+      <li><a href={home}>Homepage</a></li>
+      <li><a href={`${home}#projects`}>Projects</a></li>
+    </ul>
+  </div>
+</Site>
+
+<style>
+  .wrap { padding-block: 6rem 8rem; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; max-width: 10.5em; }
+  p { margin-top: 1.6rem; color: #d5d7da; }
+  ul { display: flex; gap: 0 1.6rem; margin-top: 0.8rem; font-weight: 600; }
+  a { display: inline-block; padding-block: 0.6rem; }
+</style>

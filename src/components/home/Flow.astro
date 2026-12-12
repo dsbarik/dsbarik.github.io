@@ -1,0 +1,361 @@
+---
+import type { Entry } from '../../utils/entries';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<section class="hero">
+  <div class="wrap">
+    <h1>I build agents that know when to ask.</h1>
+  </div>
+
+  <div class="stage">
+    <div class="agent-line" aria-hidden="true"></div>
+    <ul class="flow">
+      {
+        entries.map(({ slug, title, dates, href, limit }) => (
+          <li data-slug={slug} data-limit={limit}>
+            <a href={href}>
+              <span class="sheet-name" aria-hidden="true">{slug}.md</span>
+              <span class="card">
+                <span class="card-title">{title}</span>
+                {dates && <span class="card-dates">{dates}</span>}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="wrap dock" hidden>
+    <div class="about">
+      <p>Each sheet is one of my projects, jobs or degrees. The blue line is an agent reading it.</p>
+      <button type="button" class="pause" aria-pressed="false">Pause</button>
+    </div>
+    <div class="panel">
+      <div>
+        <p class="panel-title" aria-live="polite"></p>
+        <p class="panel-text"></p>
+      </div>
+      <div class="buttons">
+        <button type="button" class="approve">Approve</button>
+        <button type="button" class="recheck">Re-check</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { overflow-x: clip; padding-bottom: 1.6rem; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; max-width: 10.5em; margin-block: 1.2rem 2rem; }
+
+  /* Standing still: no JavaScript, or less motion asked for. */
+  .flow { display: flex; flex-wrap: wrap; gap: 0.8rem; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+  a { position: relative; display: block; background: #f6f6f4; color: #1d1f23; border-radius: 10px; text-decoration: none; }
+  a:hover .card-title { text-decoration: underline; }
+  a:focus-visible { outline-color: #fff; }
+  .card { display: block; padding: 0.6rem 0.9rem; line-height: 1.2; }
+  .card-title { display: block; font-weight: 600; }
+  .card-dates { display: block; font-size: 0.95rem; }
+  .sheet-name, .agent-line { display: none; }
+  .stage:not(.moving) li[data-limit] a { background: var(--held); }
+  .stage:not(.moving) li.ok a { background: var(--ok); }
+
+  /* Moving: the script sets --row, --lanes, --sheet and --card. Lanes on top, the waiting row under them. */
+  /* The desk is seen at an angle, hinged at its near edge. Every box down to the sheets keeps its depth, so a read card can lift off it.
+     --lift is as high as a card can rise at this angle without covering the sheet in the lane above. */
+  .moving { position: relative; height: calc(var(--row) * (var(--lanes) + 1)); transform: perspective(1100px) rotateX(30deg); transform-origin: 50% 100%; transform-style: preserve-3d; --lift: 14px; }
+  /* The tilt leaves an empty band above the lanes. The script measures it as --band and the desk moves up by it, less the room a top-lane card needs to lift. */
+  .moving { margin-top: calc(0.6rem - var(--band, 0px)); }
+  .moving::before { content: ''; position: absolute; inset: 0 0 var(--row); background: repeating-linear-gradient(transparent 0 calc(var(--row) / 2), #3f444d 0 calc(var(--row) / 2 + 1px), transparent 0 var(--row)); }
+  .moving .flow { display: block; max-width: none; padding: 0; transform-style: preserve-3d; }
+  .moving .agent-line { display: block; position: absolute; z-index: 1; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--line); box-shadow: 0 0 18px 2px #8cc5ff99; }
+  /* The line showing through a sheet as it is read; the script adds and removes it. */
+  .stage :global(.scan) { position: absolute; z-index: 4; width: 4px; margin-top: 0.45rem; height: calc(var(--row) - 0.9rem); background: #2f9bff; pointer-events: none; }
+  /* Level with the lifted card, or the card would hide it. */
+  .moving :global(.scan) { transform: translateZ(calc(var(--lift) + 1px)); }
+  .moving li { position: absolute; left: 0; top: 0; z-index: 2; will-change: transform; transform-style: preserve-3d; }
+  .moving a { overflow: hidden; margin-top: 0.45rem; width: var(--sheet); height: calc(var(--row) - 0.9rem); border-radius: 3px; background: #fff; box-shadow: 0 1px 0 #0003, 0 10px 18px -8px #000c; }
+  /* Handwriting: three pencil strokes, stretched to the sheet's width. */
+  .moving a::after { content: ''; position: absolute; inset: auto 0.8rem 0.6rem; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none' fill='none' stroke='%239aa3ae' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 5q4 -3 8 0q3.5 4 7 0q4.5 -3.5 9 0q3 2.5 6 0q4 -2 8 0q3.5 3 7 0q4.5 -2.5 9 0q4 2 8 0q3 -4 6 0q3.5 3.5 7 0q4 -4 8 0q4.5 3.5 9 0q3.5 -3 7 0q3 3 6 0M2 12q3.5 -3 7 0q4.5 3 9 0q4 -3 8 0q3 3 6 0q3.5 -3 7 0q4 4 8 0q4.5 -3.5 9 0q3.5 2.5 7 0q3 -2 6 0q4 3 8 0q3.5 -2.5 7 0q4 2 8 0q3.5 -4 7 0q4.5 3.5 9 0q3 -4 6 0M2 19q4.5 -2 9 0q3.5 3 7 0q3 -2.5 6 0q4 2 8 0q3.5 -4 7 0q4 3.5 8 0q3.5 -4 7 0q4.5 3.5 9 0q3 -3 6 0'/%3E%3C/svg%3E") 0 100% / 100% 22px no-repeat; }
+  .moving .sheet-name { display: block; position: absolute; inset: 0.5rem 0.8rem auto; font-size: 0.9rem; line-height: 1.15; }
+  .moving .card { position: absolute; left: 0; top: 0; height: 100%; width: var(--card); align-content: center; opacity: 0; }
+  .moving .card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.12; }
+
+  /* Only once the sheets are in place, so the page doesn't load mid-change. */
+  .live li { transition: opacity 0.4s var(--out); }
+  .live a { transition: width 0.5s var(--out), border-radius 0.5s var(--out), background-color 0.35s ease, box-shadow 0.5s var(--out), transform 0.5s var(--out); }
+  /* Less motion asked for after the page loaded: the lift still shows, without the rise. */
+  @media (prefers-reduced-motion: reduce) {
+    .live a { transition-property: width, border-radius, background-color, box-shadow; }
+  }
+  /* Sheet and card never show their text at once: the outgoing one fades fast, the incoming one after it. */
+  .live a::after, .live .sheet-name { transition: opacity 0.25s 0.15s; }
+  .live .card { transition: opacity 0.15s; }
+  .live li.read a::after, .live li.read .sheet-name { transition: opacity 0.15s; }
+  .live li.read .card { transition: opacity 0.3s 0.15s; }
+
+  .moving li.read a { width: var(--card); border-radius: 10px; background: #f6f6f4; }
+  .moving li.read a::after, .moving li.read .sheet-name { opacity: 0; }
+  .moving li.read .card { opacity: 1; }
+  .moving li.read a, .moving li.held a { transform: translateZ(var(--lift)); box-shadow: 0 2px 0 #0002, 0 26px 30px -12px #000d; }
+  .moving li.held a { background: var(--held); }
+  .moving li.read.ok a { background: var(--ok); }
+  .moving li.away { opacity: 0; pointer-events: none; }
+  .moving li.shown { z-index: 3; opacity: 1; }
+
+  .dock { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 4rem; margin-top: 1.6rem; }
+  .about { max-width: 27em; font-size: 1rem; line-height: 1.4; color: #d5d7da; }
+  .pause { padding-block: 0.7rem; color: #fff; text-decoration: underline; text-underline-offset: 0.18em; }
+  .panel { flex: 0 1 35rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 1.4rem; min-height: 6rem; padding: 1rem 1.2rem; background: #fff; color: #1d1f23; border-radius: 18px; line-height: 1.3; box-shadow: 0 2px 0 #0002, 0 12px 20px -12px #000; }
+  /* The text keeps at least 15rem; when the panel is narrower, the buttons move under it. */
+  .panel > div:first-child { flex: 1 1 15rem; }
+  .panel-title { font-weight: 600; font-size: 1.2rem; }
+  .panel-title :global(a) { color: inherit; }
+  .panel-text { font-size: 1rem; }
+  .buttons { display: flex; gap: 0.4rem; }
+  .buttons button { min-height: 2.75rem; border-radius: 12px; padding: 0.6rem 1rem; font-weight: 600; white-space: nowrap; background: #e6e9ed; transition: background-color 0.2s, opacity 0.25s, scale 0.15s var(--out); }
+  .buttons button:hover:not(:disabled) { background: #d9dde3; }
+  .buttons .approve:hover:not(:disabled) { background: #f5a915; }
+  .buttons .approve { background: var(--held); }
+  .buttons button:disabled { opacity: 0.4; cursor: default; }
+  @media (prefers-reduced-motion: no-preference) {
+    .buttons button:active:not(:disabled) { scale: 0.97; }
+  }
+
+  /* Short laptop windows: one-line headline, so the waiting panel stays on the first screen. */
+  @media (max-height: 780px) and (min-width: 50rem) {
+    h1 { max-width: none; font-size: clamp(2.2rem, 4.6vw, 4rem); margin-block: 0.4rem 1.2rem; }
+    .dock { margin-top: 1rem; }
+  }
+
+  @media (max-width: 50rem) {
+    h1 { margin-block: 0.6rem 1.4rem; }
+    .moving { transform: perspective(1100px) rotateX(20deg); --lift: 24px; }
+    /* Shorter sheets: only the last two strokes fit under the name. */
+    .moving a::after { height: 14px; }
+    .moving .card { padding: 0.2rem 0.7rem; }
+    .moving .card-title { font-size: 0.85rem; -webkit-line-clamp: 3; }
+    .moving .card-dates { font-size: 0.75rem; }
+    .moving .sheet-name { inset: 0.5rem 0.5rem auto; font-size: 0.75rem; }
+    .dock { flex-direction: column-reverse; align-items: stretch; margin-top: 1.2rem; }
+    .panel { flex: none; flex-direction: column; align-items: flex-start; min-height: 9.6rem; }
+    .panel > div:first-child { flex: initial; }
+  }
+</style>
+
+<script>
+  import { nextMode, slots, slotX, type Mode, type Slot } from '../../utils/flow';
+
+  const SPEEDS = [68, 84, 56]; // pixels per second, one per lane
+  const STORE = 'approved';
+
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const stage = hero.querySelector<HTMLElement>('.stage')!;
+  const list = hero.querySelector<HTMLElement>('.flow')!;
+  const agentLine = hero.querySelector<HTMLElement>('.agent-line')!;
+  const dock = hero.querySelector<HTMLElement>('.dock')!;
+  const pause = hero.querySelector<HTMLButtonElement>('.pause')!;
+  const panelTitle = hero.querySelector<HTMLElement>('.panel-title')!;
+  const panelText = hero.querySelector<HTMLElement>('.panel-text')!;
+  const approve = hero.querySelector<HTMLButtonElement>('.approve')!;
+  const recheck = hero.querySelector<HTMLButtonElement>('.recheck')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Storage can be blocked; approvals then last until the page closes.
+  let approved: string[] = [];
+  try {
+    approved = JSON.parse(sessionStorage.getItem(STORE) ?? '[]');
+  } catch {}
+
+  const sheets = [...list.querySelectorAll('li')].map((el) => {
+    const { slug = '', limit = '' } = el.dataset;
+    const cleared = approved.includes(slug);
+    const mode: Mode = limit && !cleared ? 'held' : 'lane';
+    return { el, link: el.querySelector('a')!, slug, limit, cleared, mode, x: 0, ownX: 0, ownY: 0, speed: 0 };
+  });
+  const queue = sheets.filter((sheet) => sheet.mode === 'held');
+
+  function showPanel(text = '') {
+    const [first] = queue;
+    sheets.forEach(({ el, cleared }) => el.classList.toggle('ok', cleared));
+    if (first) {
+      const link = document.createElement('a');
+      link.href = first.link.href;
+      link.textContent = first.el.querySelector('.card-title')!.textContent;
+      panelTitle.replaceChildren(link, ' waits for you');
+    } else {
+      panelTitle.textContent = 'Nothing waiting';
+    }
+    panelText.textContent = first ? first.limit : text;
+    approve.disabled = recheck.disabled = !first;
+    // New panel text settles in rather than swapping.
+    if (!dock.hidden && !still) {
+      panelTitle.parentElement!.animate({ opacity: [0, 1], translate: ['0 4px', '0 0'] }, { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+  }
+
+  approve.addEventListener('click', () => {
+    const sheet = queue.shift()!;
+    sheet.cleared = true;
+    sheet.mode = 'leaving';
+    sheet.speed = 0;
+    approved.push(sheet.slug);
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify(approved));
+    } catch {}
+    showPanel('Approved. It moves on.');
+  });
+
+  recheck.addEventListener('click', () => {
+    const sheet = queue.shift()!;
+    if (still) queue.push(sheet);
+    else {
+      sheet.mode = 'back';
+      sheet.speed = 0;
+    }
+    showPanel('Sent back for another read.');
+  });
+
+  showPanel();
+  dock.hidden = false;
+  hero.querySelector<HTMLElement>('.about')!.hidden = still;
+  if (!still && sheets.length > 0) startMoving();
+
+  function startMoving() {
+    let lanes = SPEEDS.length, width = 0, row = 0, sheetW = 0, cardW = 0, gap = 0, loop = 0, start = 0, line = 0;
+    let places: Slot[] = [];
+    let t = 0;
+    let pace = 1; // 0 when paused, 1 at full speed
+    const canHover = matchMedia('(hover: hover)');
+    let last = performance.now();
+
+    const laneY = (lane: number) => lane * row;
+
+    // For a moment the line shows through the sheet it is reading.
+    function scan(top: number) {
+      const mark = document.createElement('span');
+      mark.className = 'scan';
+      mark.style.left = `${line}px`;
+      mark.style.top = `${top}px`;
+      stage.append(mark);
+      mark.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], { duration: 700, easing: 'ease-in-out' }).finished.then(() => mark.remove());
+    }
+
+    function layOut() {
+      width = stage.clientWidth;
+      const phone = width < 800;
+      [row, sheetW, gap] = phone ? [80, 118, 16] : [88, 152, 24];
+      line = width * (phone ? 0.4 : 0.44);
+      // On phones a waiting card has to fit between the line and the edge.
+      cardW = phone ? Math.min(196, width - line - 2 * gap) : 256;
+      // Two lanes on phones, so the waiting panel fits on the first screen.
+      lanes = phone ? 2 : SPEEDS.length;
+      stage.style.setProperty('--row', `${row}px`);
+      stage.style.setProperty('--lanes', String(lanes));
+      stage.style.setProperty('--sheet', `${sheetW}px`);
+      stage.style.setProperty('--card', `${cardW}px`);
+      stage.classList.add('moving');
+      // How much shorter the tilted desk looks than the room it takes; its near edge stays put.
+      stage.style.setProperty('--band', `${stage.offsetHeight - stage.getBoundingClientRect().height}px`);
+
+      const perLane = Math.ceil(sheets.length / lanes);
+      // The tilt narrows the far lanes around the middle, so the screen's edges lie further out on the desk there:
+      // by how much smaller the far edge is drawn (w), over half the width.
+      const far = new DOMMatrix(getComputedStyle(stage).transform).transformPoint({ y: -stage.offsetHeight }).w;
+      const pad = (width / 2) * (far - 1);
+      // A sheet going round is still card-wide for a moment, so it starts a whole card off-screen.
+      loop = Math.max(width + cardW + gap + 2 * pad, perLane * (cardW + gap));
+      start = -cardW - gap - pad;
+      agentLine.style.left = `${line}px`;
+      places = slots(sheets.length, lanes, loop);
+      sheets.forEach((sheet, i) => {
+        const { lane, offset } = places[i];
+        sheet.x = slotX(offset, SPEEDS[lane], t, loop, start);
+      });
+      queue.forEach((sheet, i) => {
+        sheet.ownX = line + gap + i * (cardW + gap);
+        sheet.ownY = lanes * row;
+      });
+    }
+
+    function frame(now: number) {
+      // Capped, so coming back to the tab after a while doesn't make sheets jump.
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const focused = list.querySelector('a:focus-visible');
+      const hovered = canHover.matches && list.querySelector('a:hover');
+      const paused = pause.ariaPressed === 'true' || focused || hovered;
+      // Stopping and starting glide rather than snap.
+      pace += ((paused ? 0 : 1) - pace) * Math.min(1, dt * 8);
+      if (pace < 0.01) pace = 0; // fully stopped, not creeping
+      t += dt * pace;
+
+      // The sheet is read as its middle crosses the line.
+      const readAt = line - sheetW / 2;
+      sheets.forEach((sheet, i) => {
+        const { lane, offset } = places[i];
+        const x = slotX(offset, SPEEDS[lane], t, loop, start);
+        const was = sheet.mode;
+        sheet.mode = nextMode(was, {
+          x, prevX: sheet.x, ownX: sheet.ownX,
+          line: readAt,
+          width, limit: sheet.limit !== '', cleared: sheet.cleared,
+        });
+        if (was === 'lane' && sheet.x < readAt && x >= readAt) scan(laneY(lane));
+        if (was === 'back' && sheet.mode === 'away') scan(lanes * row);
+        sheet.x = x;
+        if (was === 'lane' && sheet.mode === 'held') {
+          sheet.ownX = x;
+          sheet.ownY = laneY(lane);
+          queue.push(sheet);
+          showPanel();
+        }
+
+        if (sheet.mode === 'held') {
+          const ease = Math.min(1, dt * 5 * pace);
+          sheet.ownX += (line + gap + queue.indexOf(sheet) * (cardW + gap) - sheet.ownX) * ease;
+          sheet.ownY += (lanes * row - sheet.ownY) * ease;
+        }
+        if (sheet.mode === 'leaving' || sheet.mode === 'back') {
+          // Starts from rest and gathers speed, rather than jumping to full speed.
+          sheet.speed += (360 - sheet.speed) * Math.min(1, dt * 4);
+          sheet.ownX += (sheet.mode === 'back' ? -1 : 1) * sheet.speed * dt * pace;
+        }
+
+        const back = sheet.mode === 'back';
+        const own = sheet.mode === 'held' || sheet.mode === 'leaving' || back;
+        let left = own ? sheet.ownX : x;
+        let top = own ? sheet.ownY : laneY(lane);
+        let read = !back && (own || x >= readAt);
+        // A focused sheet must be seen, wherever it was.
+        const lost = sheet.link === focused && (sheet.mode === 'away' || left < 0 || left + (read ? cardW : sheetW) > width);
+        if (lost) {
+          left = line + gap;
+          top = laneY(lane);
+          read = true;
+        }
+        sheet.el.style.transform = `translate(${left}px, ${top}px)`;
+        sheet.el.classList.toggle('read', read);
+        sheet.el.classList.toggle('held', sheet.mode === 'held');
+        sheet.el.classList.toggle('away', sheet.mode === 'away');
+        sheet.el.classList.toggle('shown', lost);
+      });
+      requestAnimationFrame(frame);
+    }
+
+    pause.addEventListener('click', () => {
+      pause.ariaPressed = String(pause.ariaPressed !== 'true');
+    });
+    layOut();
+    addEventListener('resize', layOut);
+    frame(last);
+    stage.offsetWidth; // settle the first positions before turning transitions on
+    stage.classList.add('live');
+  }
+</script>

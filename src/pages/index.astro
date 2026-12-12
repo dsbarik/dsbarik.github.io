@@ -1,30 +1,48 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Skills from '../components/Skills.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-import Timeline from '../components/Timeline.astro';
-import Publications from '../components/Publications.astro';
-import Certifications from '../components/Certifications.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Site from '../layouts/Site.astro';
+import Flow from '../components/home/Flow.astro';
+import WorkNow from '../components/home/WorkNow.astro';
+import Projects from '../components/home/Projects.astro';
+import Before from '../components/home/Before.astro';
+import Skills from '../components/home/Skills.astro';
+import Contact from '../components/home/Contact.astro';
 import siteConfig from '../data/siteConfig.json';
+import { newestFirst } from '../utils/dates';
+import { loadEntries } from '../utils/entries';
 
 const { sections } = siteConfig;
+const entries = await loadEntries();
+
+// Degrees link to "Before this", so they leave the flow when that section is off.
+const inFlow = entries.filter(({ kind }) => sections.timeline || kind !== 'education');
+const now = entries.filter(({ kind, isCurrent }) => kind === 'experience' && isCurrent);
+const projects = entries.filter(({ kind }) => kind === 'project');
+const before = newestFirst(entries.filter((entry) => entry.kind !== 'project' && !now.includes(entry)));
 ---
 
-<Layout>
-  <Navbar />
-  <main>
-    <Hero />
-    {sections.about && <About />}
-    {sections.timeline && <Timeline />}
-    {sections.projects && <ProjectGrid />}
-    {sections.skills && <Skills />}
-    {sections.certifications && <Certifications />}
-    {sections.contact && <Contact />}
-  </main>
-  <Footer />
-</Layout>
+<Site look="pipeline">
+  <Flow entries={inFlow} />
+  <div id="work">
+    {sections.timeline && now.length > 0 && <WorkNow entries={now} />}
+    {sections.projects && projects.length > 0 && <Projects entries={projects} />}
+  </div>
+  {sections.timeline && before.length > 0 && <Before entries={before} />}
+  {(sections.skills || sections.certifications) && <Skills />}
+  {sections.contact && <Contact />}
+</Site>
+
+<script>
+  // The title you click is the one that carries over into the page's heading.
+  let carried: HTMLElement | undefined;
+  addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('#main a');
+    if (!link || link.origin !== location.origin) return;
+    const card = link.querySelector<HTMLElement>('.card');
+    const title = card
+      ? link.querySelector<HTMLElement>(getComputedStyle(card).opacity === '0' ? '.sheet-name' : '.card-title')
+      : (link.closest('article')?.querySelector<HTMLElement>('h3') ?? link.closest('.text')?.parentElement?.querySelector<HTMLElement>('h2'));
+    carried?.style.removeProperty('view-transition-name');
+    carried = title ?? link;
+    carried.style.setProperty('view-transition-name', 'page-title');
+  });
+</script>

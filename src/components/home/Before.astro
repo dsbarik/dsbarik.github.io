@@ -1,0 +1,40 @@
+---
+import type { Entry } from '../../utils/entries';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<section id="before">
+  <div class="wrap">
+    <h2>Before this</h2>
+    <ul>
+      {
+        entries.map(({ kind, title, subtitle, dates, href }) => (
+          <li>
+            <span class="dates">{dates}</span>
+            <span class="title">{kind === 'experience' ? <a href={href}>{title}</a> : title}</span>
+            {subtitle && <span>{subtitle}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { padding-block: 1rem 6rem; }
+  h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; margin-bottom: 2rem; }
+  li { display: grid; grid-template-columns: 13rem 1fr 1fr; gap: 0 2rem; color: #d5d7da; }
+  li + li { margin-top: 1.1rem; }
+  .title { color: #fff; font-weight: 600; }
+  @media (max-width: 50rem) {
+    section { padding-bottom: 4rem; }
+    li { grid-template-columns: 1fr; }
+    li + li { margin-top: 1.5rem; }
+    .dates { order: 1; }
+  }
+</style>
