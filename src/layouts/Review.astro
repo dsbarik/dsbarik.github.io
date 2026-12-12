@@ -22,6 +22,8 @@ const { title, lead, facts, tech = [], image, links, json, slug, kind } = Astro.
 const siblings = (await loadEntries()).filter((entry) => entry.kind === kind);
 const at = siblings.findIndex((entry) => entry.slug === slug);
 const next = siblings.length > 1 ? siblings[(at + 1) % siblings.length] : undefined;
+// /projects/rakshak-edge/ has its data at /projects/rakshak-edge.json.
+const jsonFile = `${Astro.url.pathname.replace(/\/$/, '')}.json`;
 const body = markHighlights(await Astro.slots.render('default'));
 // Split each line so the field names can be coloured; the text stays valid JSON.
 const jsonLines = JSON.stringify(json, null, 2)
@@ -29,7 +31,7 @@ const jsonLines = JSON.stringify(json, null, 2)
   .map((line) => line.match(/^( *)("[^"]+")(: .*)$/)?.slice(1) ?? [line, '', '']);
 ---
 
-<Site title={title} description={lead} look="review">
+<Site title={title} description={lead} look="review" json={jsonFile}>
   <div class="wrap">
     <div class="switch" role="group" aria-label="Show this page" hidden>
       <button type="button" data-view="people" aria-pressed="true">For people</button>
@@ -52,6 +54,7 @@ const jsonLines = JSON.stringify(json, null, 2)
       </article>
       <div class="agent" hidden>
         <pre>{jsonLines.map(([indent, key, rest], i) => <Fragment>{i > 0 && '\n'}{indent}{key && <b>{key}</b>}{rest}</Fragment>)}</pre>
+        <a class="file" href={jsonFile}>Open as a JSON file</a>
       </div>
       <div class="beam" aria-hidden="true" hidden></div>
     </div>
@@ -85,6 +88,7 @@ const jsonLines = JSON.stringify(json, null, 2)
   .agent { background: #14304a; color: #d7e6f2; z-index: 1; }
   .agent pre { font: 400 0.95rem/1.65 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .agent b { font-weight: 400; color: #8fd0ff; }
+  .agent .file { display: inline-block; margin-top: 1.5rem; padding-block: 0.6rem; color: #fff; }
   .beam { z-index: 2; align-self: start; height: 3px; margin-inline: -1.5rem; background: #2f9bff; box-shadow: 0 0 30px 6px #2f9bff80; pointer-events: none; }
 
   .more { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-block: 1.2rem 4rem; font-weight: 600; font-size: 1.1rem; }

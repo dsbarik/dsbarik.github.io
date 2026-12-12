@@ -8,10 +8,19 @@ interface Props {
   title?: string;
   description?: string;
   look: 'pipeline' | 'review';
+  /** A machine-readable copy of this page, if it has one. */
+  json?: string;
 }
 
-const { title, description = profile.bio, look } = Astro.props;
-const pageTitle = `${title ?? profile.title} | ${profile.name}`;
+const { title, description = profile.bio, look, json } = Astro.props;
+// The homepage leads with the name; other pages lead with what they are about.
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.title}`;
+const preview = new URL(assetUrl('/og.jpg'), Astro.site);
+// Each look loads only its own typefaces.
+const fonts = {
+  pipeline: 'family=Funnel+Display:wght@300..800',
+  review: 'family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400..700',
+}[look];
 ---
 
 <!doctype html>
@@ -26,11 +35,18 @@ const pageTitle = `${title ?? profile.title} | ${profile.name}`;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The homepage: sheets of work flow past a blue reading line on a tilted desk." />
+    <meta name="twitter:card" content="summary_large_image" />
+    {json && <link rel="alternate" type="application/json" href={json} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap"
+      href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`}
     />
   </head>
   <body class={look}>

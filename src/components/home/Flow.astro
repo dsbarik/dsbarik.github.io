@@ -17,8 +17,8 @@ const { entries } = Astro.props;
     <div class="agent-line" aria-hidden="true"></div>
     <ul class="flow">
       {
-        entries.map(({ slug, title, dates, href, limit }) => (
-          <li data-slug={slug} data-limit={limit}>
+        entries.map(({ slug, title, subtitle, dates, href, limit, description }) => (
+          <li data-slug={slug} data-limit={limit} data-summary={description ?? [subtitle, dates].filter(Boolean).join(', ')}>
             <a href={href}>
               <span class="sheet-name" aria-hidden="true">{slug}.md</span>
               <span class="card">
@@ -38,7 +38,7 @@ const { entries } = Astro.props;
       <button type="button" class="pause" aria-pressed="false">Pause</button>
     </div>
     <div class="panel">
-      <div>
+      <div tabindex="-1">
         <p class="panel-title" aria-live="polite"></p>
         <p class="panel-text"></p>
       </div>
@@ -112,20 +112,23 @@ const { entries } = Astro.props;
   .dock { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 4rem; margin-top: 1.6rem; }
   .about { max-width: 27em; font-size: 1rem; line-height: 1.4; color: #d5d7da; }
   .pause { padding-block: 0.7rem; color: #fff; text-decoration: underline; text-underline-offset: 0.18em; }
-  .panel { flex: 0 1 35rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 1.4rem; min-height: 6rem; padding: 1rem 1.2rem; background: #fff; color: #1d1f23; border-radius: 18px; line-height: 1.3; box-shadow: 0 2px 0 #0002, 0 12px 20px -12px #000; }
+  .panel { flex: 0 1 35rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 1.4rem; min-height: 6.25rem; padding: 1rem 1.2rem; background: #fff; color: #1d1f23; border-radius: 18px; line-height: 1.3; box-shadow: 0 2px 0 #0002, 0 12px 20px -12px #000; }
   /* The text keeps at least 15rem; when the panel is narrower, the buttons move under it. */
   .panel > div:first-child { flex: 1 1 15rem; }
   .panel-title { font-weight: 600; font-size: 1.2rem; }
   .panel-title :global(a) { color: inherit; }
   .panel-text { font-size: 1rem; }
+  /* While the panel follows the reading, its height stays put: one line of title, two of summary. */
+  .panel.reading .panel-title, .panel.reading .panel-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .panel.reading .panel-text { -webkit-line-clamp: 2; }
+  .panel > div:focus { outline: none; }
   .buttons { display: flex; gap: 0.4rem; }
   .buttons button { min-height: 2.75rem; border-radius: 12px; padding: 0.6rem 1rem; font-weight: 600; white-space: nowrap; background: #e6e9ed; transition: background-color 0.2s, opacity 0.25s, scale 0.15s var(--out); }
-  .buttons button:hover:not(:disabled) { background: #d9dde3; }
-  .buttons .approve:hover:not(:disabled) { background: #f5a915; }
+  .buttons button:hover { background: #d9dde3; }
+  .buttons .approve:hover { background: #f5a915; }
   .buttons .approve { background: var(--held); }
-  .buttons button:disabled { opacity: 0.4; cursor: default; }
   @media (prefers-reduced-motion: no-preference) {
-    .buttons button:active:not(:disabled) { scale: 0.97; }
+    .buttons button:active { scale: 0.97; }
   }
 
   /* Short laptop windows: one-line headline, so the waiting panel stays on the first screen. */
@@ -161,10 +164,12 @@ const { entries } = Astro.props;
   const agentLine = hero.querySelector<HTMLElement>('.agent-line')!;
   const dock = hero.querySelector<HTMLElement>('.dock')!;
   const pause = hero.querySelector<HTMLButtonElement>('.pause')!;
+  const panel = hero.querySelector<HTMLElement>('.panel')!;
   const panelTitle = hero.querySelector<HTMLElement>('.panel-title')!;
   const panelText = hero.querySelector<HTMLElement>('.panel-text')!;
   const approve = hero.querySelector<HTMLButtonElement>('.approve')!;
   const recheck = hero.querySelector<HTMLButtonElement>('.recheck')!;
+  const buttons = hero.querySelector<HTMLElement>('.buttons')!;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Storage can be blocked; approvals then last until the page closes.
@@ -174,26 +179,34 @@ const { entries } = Astro.props;
   } catch {}
 
   const sheets = [...list.querySelectorAll('li')].map((el) => {
-    const { slug = '', limit = '' } = el.dataset;
+    const { slug = '', limit = '', summary = '' } = el.dataset;
     const cleared = approved.includes(slug);
     const mode: Mode = limit && !cleared ? 'held' : 'lane';
-    return { el, link: el.querySelector('a')!, slug, limit, cleared, mode, x: 0, ownX: 0, ownY: 0, speed: 0 };
+    return { el, link: el.querySelector('a')!, slug, limit, summary, cleared, mode, x: 0, ownX: 0, ownY: 0, speed: 0 };
   });
+  type Sheet = (typeof sheets)[number];
   const queue = sheets.filter((sheet) => sheet.mode === 'held');
 
-  function showPanel(text = '') {
+  // With nothing waiting, the panel follows the sheet being read.
+  function showPanel(text = '', reading?: Sheet) {
     const [first] = queue;
+    const shown = first ?? reading;
     sheets.forEach(({ el, cleared }) => el.classList.toggle('ok', cleared));
-    if (first) {
+    panel.classList.toggle('reading', !first && !!reading);
+    // A new sheet every few seconds is not news for a screen reader; a waiting one is.
+    panelTitle.setAttribute('aria-live', first || !reading ? 'polite' : 'off');
+    if (shown) {
       const link = document.createElement('a');
-      link.href = first.link.href;
-      link.textContent = first.el.querySelector('.card-title')!.textContent;
-      panelTitle.replaceChildren(link, ' waits for you');
+      link.href = shown.link.href;
+      link.textContent = shown.el.querySelector('.card-title')!.textContent;
+      panelTitle.replaceChildren(...(first ? [link, ' waits for you'] : ['Reading ', link]));
     } else {
       panelTitle.textContent = 'Nothing waiting';
     }
-    panelText.textContent = first ? first.limit : text;
-    approve.disabled = recheck.disabled = !first;
+    panelText.textContent = first ? first.limit : reading ? reading.summary : text;
+    // The buttons go while nothing waits; keyboard focus stays in the panel.
+    if (!first && buttons.contains(document.activeElement)) panelTitle.parentElement!.focus({ preventScroll: true });
+    buttons.hidden = !first;
     // New panel text settles in rather than swapping.
     if (!dock.hidden && !still) {
       panelTitle.parentElement!.animate({ opacity: [0, 1], translate: ['0 4px', '0 0'] }, { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
@@ -307,7 +320,10 @@ const { entries } = Astro.props;
           line: readAt,
           width, limit: sheet.limit !== '', cleared: sheet.cleared,
         });
-        if (was === 'lane' && sheet.x < readAt && x >= readAt) scan(laneY(lane));
+        if (was === 'lane' && sheet.x < readAt && x >= readAt) {
+          scan(laneY(lane));
+          if (sheet.mode === 'lane' && !queue.length) showPanel('', sheet);
+        }
         if (was === 'back' && sheet.mode === 'away') scan(lanes * row);
         sheet.x = x;
         if (was === 'lane' && sheet.mode === 'held') {
