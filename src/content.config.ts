@@ -12,11 +12,11 @@ const projects = defineCollection({
     timeFrame: z.string().optional(),
     role: z.string().optional(),
     techStack: z.array(z.string()).default([]),
+    steps: z.array(z.string()).default([]), // short words, drawn as a small pipeline
     featuredImage: z.string().optional(),
     githubUrl: z.string().url().optional().or(z.literal('')),
     liveUrl: z.string().url().optional().or(z.literal('')),
     isPublished: z.boolean().default(true),
-    isFeatured: z.boolean().default(false),
     order: z.number().default(0),
   }),
 });
@@ -55,6 +55,7 @@ const experience = defineCollection({
   schema: z.object({
     position: z.string(),
     company: z.string().optional(),
+    shortDescription: z.string().optional(),
     location: z.string().optional(),
     startDate: z.string(), // ISO date "2026-01"
     endDate: z.string().optional(), // omit if current

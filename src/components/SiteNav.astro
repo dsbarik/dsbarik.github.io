@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile';
+import siteConfig from '../data/siteConfig.json';
+import { assetUrl } from '../utils/asset';
+
+const home = import.meta.env.BASE_URL;
+const { sections } = siteConfig;
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap" aria-label="Main">
+  <a class="name" href={home}>{profile.name}</a>
+  <ul>
+    {(sections.timeline || sections.projects) && <li><a href={`${home}#work`}>Work</a></li>}
+    <li><a href={assetUrl(profile.resume)}>Resume</a></li>
+    {sections.contact && <li><a href={`${home}#contact`}>Contact</a></li>}
+  </ul>
+</nav>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.6rem; padding-block: 0.9rem; font-size: 1.1rem; }
+  ul { display: flex; gap: 1.6rem; }
+  a { display: inline-block; padding-block: 0.6rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .name { font-weight: 600; }
+  .skip { position: absolute; left: var(--gutter); top: 0.5rem; z-index: 10; background: #fff; color: #000; padding: 0.4rem 0.8rem; translate: 0 -200%; }
+  .skip:focus { translate: 0; }
+  @media (max-height: 780px) and (min-width: 50rem) {
+    :global(.pipeline) nav { padding-block: 0.4rem; }
+  }
+</style>

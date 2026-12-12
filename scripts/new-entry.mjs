@@ -79,11 +79,11 @@ association: "TODO: e.g. Personal Project"
 timeFrame: "TODO: e.g. Jan 2026 – Mar 2026"
 role: "TODO: e.g. ML Engineer"
 techStack: ["TODO: tech", "TODO: tech"]
+steps: ["TODO: step", "TODO: step"]
 featuredImage: ""
 githubUrl: ""
 liveUrl: ""
 isPublished: true
-isFeatured: false
 order: ${order}
 ---
 
@@ -102,7 +102,7 @@ TODO: - bullet
 
 ## Key Results
 
-TODO: - **metric** description
+TODO: - **metric**[^metric] description
 
 ## Technical Details
 
@@ -111,6 +111,8 @@ TODO: implementation notes.
 ## Key Learnings
 
 TODO: takeaways.
+
+[^metric]: TODO: how it was measured.
 `;
 }
 
@@ -118,6 +120,7 @@ function experienceTpl({ name, order }) {
   return `---
 position: ${quote(name)}
 company: "TODO: Company"
+shortDescription: "TODO: one-sentence summary"
 location: "TODO: Location"
 startDate: "TODO: 2025-06"
 endDate: "TODO: 2025-08"

@@ -1,21 +1,16 @@
-# AI/ML Engineer & Data Scientist Portfolio
+# Portfolio
 
-A modern portfolio website built with **Astro**, **Tailwind CSS**, and **TypeScript** — deployed free on GitHub Pages.
+A portfolio website built with **Astro** and **TypeScript**, deployed free on GitHub Pages.
 
 **Live site:** [dsbarik.github.io](https://dsbarik.github.io/)
 
 ## ✨ Features
 
-- 🌙 **Dark / Light theme** — auto-detects browser preference, manual toggle, persisted in localStorage
-- 📂 **Case study project pages** — every project gets a full detail page (Overview → Problem → Approach → Results → Learnings)
-- 📅 **Alternating timeline** — Experience and Education merged chronologically in a left-right layout
-- 🏷️ **Categorized skills** — Programming, ML/DL, Data Science, Tools, Cloud, Databases
-- 📝 **Publications & Certifications** — papers, Kaggle competitions, courses
-- 📱 **Fully responsive** — mobile hamburger menu, adaptive layouts
-- 🎨 **Scroll-reveal animations** — elements fade in as you scroll
-- 🃏 **Centered card grids** — partial rows center horizontally; cards stretch to equal heights
-- 🚀 **Zero cost hosting** — static site on GitHub Pages, auto-deploys on push
-- ⚙️ **One-file config** — all personal info (profile, skills, socials, section toggles) lives in `siteConfig.json`
+- **Pipeline homepage:** every project, job and degree is a sheet flowing past an agent. Entries with a known limit wait for the visitor to approve them.
+- **Review pages:** every project and job gets a page where key claims are highlighted, each with a note saying how it was measured.
+- **For people / For agents:** each Review page can also be read as JSON.
+- **Built from files:** both come from the markdown files in `src/content`. Add a file and it appears.
+- **One-file config:** personal info, skills, socials and section switches live in `siteConfig.json`.
 
 ## 🚀 Local Development
 
@@ -41,17 +36,16 @@ npm test
 ```
 Portfolio/
 ├── .github/workflows/deploy.yml  # GitHub Actions → GitHub Pages
-├── astro.config.mjs               # Astro config (site URL, Tailwind)
+├── astro.config.mjs               # Astro config (site URL, redirects)
 ├── package.json
 ├── tsconfig.json
 ├── scripts/
 │   ├── new-entry.mjs             # Content scaffolder (run via npm run new:*)
-│   └── new-entry.test.mjs        # Scaffolder tests (run via npm test)
+│   └── *.test.mjs                # Tests (run via npm test)
 ├── public/
 │   ├── favicon.svg
 │   ├── resume.pdf                 # Your downloadable resume
 │   └── images/
-│       ├── profile.svg            # Your profile photo
 │       └── projects/             # Project screenshots
 └── src/
     ├── content/                   # All editable content (Markdown files)
@@ -63,16 +57,23 @@ Portfolio/
     ├── data/
     │   └── siteConfig.json        # ⭐ ALL personal info (profile, skills, socials, section toggles)
     ├── layouts/
-    │   └── Layout.astro
-    ├── components/                # All UI components
+    │   ├── Site.astro             # Page shell, fonts
+    │   └── Review.astro           # Project and job pages
+    ├── components/
+    │   ├── SiteNav.astro
+    │   └── home/                  # Homepage sections
     ├── pages/
-    │   ├── index.astro            # Homepage (all sections)
-    │   └── projects/
-    │       └── [...slug].astro     # Case study detail page
+    │   ├── index.astro            # Homepage
+    │   ├── projects/[...slug].astro
+    │   └── experience/[...slug].astro
     ├── styles/
-    │   └── global.css             # Tailwind + theme variables + animations
+    │   └── site.css               # Base styles, colours
     └── utils/
-        └── asset.ts               # Helper for BASE_URL prefixing
+        ├── asset.ts               # Helper for BASE_URL prefixing
+        ├── entries.ts             # Loads all content as one list
+        ├── notes.ts               # Reads highlights and notes
+        ├── dates.ts               # Date ranges, newest-first sorting
+        └── flow.ts                # Where each homepage sheet is
 ```
 
 ## ✏️ Editing Content
@@ -131,32 +132,52 @@ grep -rn "TODO:" src/content
 
 If you prefer editing on GitHub instead, the file structure follows the same frontmatter shape — copy an existing entry in the relevant `src/content/<collection>/` folder as a starting point.
 
+### Highlights and notes
+
+In a project or job file, bold text directly before a footnote mark becomes a highlight, and the footnote becomes its note:
+
+```md
+It scores **0.87 against U-Net's 0.85**[^dice].
+
+[^dice]: Dice score, same split.
+```
+
+Start the footnote's name with `limit` to mark a known limit. It turns amber, and the entry waits for approval on the homepage:
+
+```md
+**6 of 53 messages**[^limit-judge] still fail.
+
+[^limit-judge]: 6 of 53 test messages still fail the judge's check.
+```
+
+Other bold text stays bold. A project's `steps` list draws the small pipeline beside it on the homepage.
+
 ### Updating Profile & Skills
 
 Edit **ONE file** — `src/data/siteConfig.json`:
 
 | What to change | Where in `siteConfig.json` |
 |---|---|
-| Name, title, bio, about, email, location | `profile.*` |
+| Name, title, bio, email, location | `profile.*` |
 | Social link URLs | `profile.social.*` |
 | Show/hide social links | `socialLinks.*` (true/false) |
 | Skills categories & items | `skillCategories` array |
+| Achievements | `achievements` array |
 | Show/hide site sections | `sections.*` (true/false) |
 
 ### Adding Images
 
 1. Place images in `public/images/projects/` (for project screenshots)
-2. Place your profile photo at `public/images/profile.svg` (or `.jpg`/`.png`)
-3. Place your resume at `public/resume.pdf`
-4. Reference them in your content as `/images/projects/my-image.png`
+2. Place your resume at `public/resume.pdf`
+3. Reference them in your content as `/images/projects/my-image.png`
 
 ## 🛠 Customization
 
 | What to change | Where |
 |----------------|-------|
-| Colors / theme | CSS variables in `src/styles/global.css` (`:root` and `.dark`) |
-| Font | Change the Google Fonts link in `src/layouts/Layout.astro` and `$font-sans` in `global.css` |
-| Site sections order | Reorder the component imports in `src/pages/index.astro` |
+| Colors | CSS variables in `src/styles/site.css` (`.pipeline` is the homepage, `.review` the project and job pages) |
+| Font | Change the Google Fonts link in `src/layouts/Site.astro` and the `font` lines that use it |
+| Site sections order | Reorder the components in `src/pages/index.astro` |
 | Deployment URL | `site` in `astro.config.mjs` |
 
 ## 🔄 Deployment
@@ -172,9 +193,7 @@ Site appears at: https://dsbarik.github.io/
 ## 📋 Tech Stack
 
 - [Astro](https://astro.build) — Static site generator
-- [Tailwind CSS v4](https://tailwindcss.com) — Utility-first CSS
 - [TypeScript](https://typescriptlang.org) — Type safety
-- [Font Awesome](https://fontawesome.com) — Icons
 - [GitHub Actions](https://docs.github.com/en/actions) — CI/CD
 
 ## License

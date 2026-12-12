@@ -1,0 +1,87 @@
+---
+import type { Entry } from '../../utils/entries';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+
+// When the sheet, easing in and out over 3 s, is a given share of the way along.
+const when = (share: number) => 3 * (0.5 - Math.sin(Math.asin(1 - 2 * share) / 3));
+---
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    {
+      entries.map(({ title, description, href, codeUrl, liveUrl, steps }) => (
+        <article>
+          <div>
+            <h3><a href={href}>{title}</a></h3>
+            {description && <p>{description}</p>}
+            <ul class="links">
+              <li><a href={href}>Read about it</a></li>
+              {codeUrl && <li><a href={codeUrl}>See the code</a></li>}
+              {liveUrl && <li><a href={liveUrl}>Try it</a></li>}
+            </ul>
+          </div>
+          {steps.length > 0 && (
+            <ol class="line">
+              {steps.map((step, i) => (
+                <li style={`--at: ${when(i / steps.length).toFixed(2)}s; --for: ${(when((i + 1) / steps.length) - when(i / steps.length)).toFixed(2)}s`}>{step}</li>
+              ))}
+            </ol>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  section { padding-block: 6rem; }
+  h2 { font-size: clamp(2.4rem, 4.8vw, 4.4rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+  article { padding-top: 4.5rem; display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; align-items: center; }
+  h3 { font-size: 2rem; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  p { max-width: 28em; color: #d5d7da; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.1rem; }
+  .links a { display: inline-block; padding-block: 0.6rem; }
+
+  .line { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #6a6f79; }
+  .line::after { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 18px; border-radius: 2px; background: #fff; translate: -50% -50%; }
+  .line.go::after { animation: along 3s ease-in-out forwards; }
+  .line li { position: relative; z-index: 1; display: grid; place-content: center; background: #3d424b; border-radius: 12px; padding: 1.3rem 0.5rem; text-align: center; line-height: 1.15; box-shadow: 0 8px 16px -8px #000c; }
+  /* Each step lights while the sheet is inside it. */
+  .line.go li { animation: working var(--for) var(--at) ease-out; }
+  @keyframes along { to { left: 100%; } }
+  @keyframes working { 15%, 85% { background: #4c525d; box-shadow: 0 8px 16px -8px #000c, inset 0 0 0 2px var(--line); } }
+
+  @media (max-width: 50rem) {
+    section { padding-block: 4rem; }
+    article { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-top: 3rem; }
+    .line { gap: 0.6rem; }
+    .line li { padding: 0.9rem 0.2rem; font-size: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line.go::after, .line.go li { animation: none; }
+  }
+</style>
+
+<script>
+  // Each diagram's sheet runs through it once, when the diagram comes into view.
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('go');
+        seen.unobserve(target);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll('#projects .line').forEach((line) => seen.observe(line));
+</script>

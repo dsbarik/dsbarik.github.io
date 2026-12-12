@@ -1,0 +1,273 @@
+---
+import Site from './Site.astro';
+import { assetUrl } from '../utils/asset';
+import { loadEntries } from '../utils/entries';
+import { markHighlights } from '../utils/notes';
+
+interface Props {
+  title: string;
+  lead?: string;
+  facts: string[];
+  tech?: string[];
+  image?: string;
+  links: { label: string; href: string }[];
+  json: Record<string, unknown>;
+  /** Which file this page shows, for the Next link. */
+  slug: string;
+  kind: 'project' | 'experience';
+}
+
+const { title, lead, facts, tech = [], image, links, json, slug, kind } = Astro.props;
+// Next goes round to the first again; with only one of a kind there is no Next.
+const siblings = (await loadEntries()).filter((entry) => entry.kind === kind);
+const at = siblings.findIndex((entry) => entry.slug === slug);
+const next = siblings.length > 1 ? siblings[(at + 1) % siblings.length] : undefined;
+const body = markHighlights(await Astro.slots.render('default'));
+// Split each line so the field names can be coloured; the text stays valid JSON.
+const jsonLines = JSON.stringify(json, null, 2)
+  .split('\n')
+  .map((line) => line.match(/^( *)("[^"]+")(: .*)$/)?.slice(1) ?? [line, '', '']);
+---
+
+<Site title={title} description={lead} look="review">
+  <div class="wrap">
+    <div class="switch" role="group" aria-label="Show this page" hidden>
+      <button type="button" data-view="people" aria-pressed="true">For people</button>
+      <button type="button" data-view="agents" aria-pressed="false">For agents</button>
+    </div>
+
+    <div class="stack">
+      <article class="sheet">
+        <header>
+          <h1>{title}</h1>
+          {lead && <p class="lead">{lead}</p>}
+          {facts.length > 0 && <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>}
+          {tech.length > 0 && <p class="tech">Built with {tech.join(', ')}.</p>}
+          {links.length > 0 && (
+            <ul class="links">{links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
+          )}
+        </header>
+        {image && <img src={assetUrl(image)} alt={title} />}
+        <div class="prose" set:html={body} />
+      </article>
+      <div class="agent" hidden>
+        <pre>{jsonLines.map(([indent, key, rest], i) => <Fragment>{i > 0 && '\n'}{indent}{key && <b>{key}</b>}{rest}</Fragment>)}</pre>
+      </div>
+      <div class="beam" aria-hidden="true" hidden></div>
+    </div>
+
+    <nav class="more" aria-label="More work">
+      {next && <a href={next.href}>Next: {next.title}</a>}
+      <a class="all" href={`${import.meta.env.BASE_URL}#work`}>All work</a>
+    </nav>
+  </div>
+</Site>
+
+<style>
+  .switch { position: sticky; top: 0.8rem; z-index: 5; display: flex; width: max-content; margin: 0 auto 1.2rem; padding: 4px; background: #fff; border-radius: 99px; box-shadow: 0 4px 20px #15202c2e; }
+  .switch button { border-radius: 99px; padding: 0.625rem 1.2rem; font-weight: 600; transition: background-color 0.25s, color 0.25s; }
+  .switch [aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .switch button:focus-visible { outline-color: #0a66c2; }
+
+  .stack { position: relative; display: grid; scroll-margin-top: 5rem; isolation: isolate; }
+  .stack > * { grid-area: 1 / 1; min-width: 0; }
+  .sheet, .agent { padding: 4.5rem 2.5rem 4.5rem 4.5rem; }
+  .sheet { background: #fff; box-shadow: var(--paper); }
+  /* A second sheet under the first, in the people view only; it goes as soon as the agent view starts to show.
+     Drawn as two short pieces, one at each end: turning one piece as tall as the page would swing its corners
+     out by a share of the page's height, far enough to scroll sideways on a long page. */
+  .stack { --paper: 0 1px 2px #15202c22, 0 24px 50px -24px #15202c55; }
+  .stack:has(.agent[hidden])::before, .stack:has(.agent[hidden])::after { content: ''; grid-area: 1 / 1; z-index: -1; height: min(100%, 40rem); background: #f4f6f9; box-shadow: var(--paper); translate: 10px 12px; rotate: 0.8deg; }
+  /* Each piece fades out at its inner end, shadow and all, so no edge stops short. The mask runs 5rem past the outer end to keep the shadow there. */
+  .stack::before, .stack::after { mask-repeat: repeat-x; mask-clip: no-clip; mask-size: 100% calc(100% + 5rem); }
+  .stack::before { align-self: start; mask-image: linear-gradient(#000 45%, #0000); mask-position: 0 100%; }
+  .stack::after { align-self: end; mask-image: linear-gradient(#0000, #000 55%); mask-position: 0 0; }
+  .agent { background: #14304a; color: #d7e6f2; z-index: 1; }
+  .agent pre { font: 400 0.95rem/1.65 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent b { font-weight: 400; color: #8fd0ff; }
+  .beam { z-index: 2; align-self: start; height: 3px; margin-inline: -1.5rem; background: #2f9bff; box-shadow: 0 0 30px 6px #2f9bff80; pointer-events: none; }
+
+  .more { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-block: 1.2rem 4rem; font-weight: 600; font-size: 1.1rem; }
+  .more a { display: inline-block; padding-block: 0.6rem; }
+  .more .all { margin-left: auto; }
+
+  header { max-width: 52rem; margin-bottom: 2.6rem; }
+  h1 { font: 600 clamp(2.4rem, 5.6vw, 4.2rem)/1.02 'Source Serif 4', serif; letter-spacing: -0.025em; width: fit-content; view-transition-name: page-title; }
+  .lead { font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.35 'Source Serif 4', serif; margin-top: 1rem; text-wrap: pretty; }
+  .facts, .links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1.4rem; }
+  .tech { margin-top: 0.3rem; max-width: 42rem; color: #4a5866; }
+  .links { margin-top: 0.2rem; font-weight: 600; }
+  .links a { display: inline-block; padding-block: 0.625rem; }
+  .sheet > img { margin-bottom: 2.6rem; }
+
+  @media (width < 60rem) {
+    .sheet, .agent { padding: 2.4rem 1.3rem; }
+    .stack { margin-inline: calc(0.6rem - var(--gutter)); }
+    /* The sheet is 0.6rem from the screen edge here, so the one underneath shows less. */
+    .stack:has(.agent[hidden])::before, .stack:has(.agent[hidden])::after { translate: 3px 8px; }
+    .agent pre { font-size: 0.82rem; }
+    .beam { margin-inline: 0; }
+  }
+</style>
+
+{/* Global: the text comes from markdown, the margin notes from the script below. */}
+<style is:global>
+  /* Keeps a jumped-to note clear of the sticky switch. */
+  html:has(.review) { scroll-padding-top: 5rem; }
+
+  .prose { font: 400 1.22rem/1.6 'Source Serif 4', serif; max-width: 38rem; }
+  .prose > * + * { margin-top: 1rem; }
+  .prose h2 { font-size: 1.65rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin-top: 2.6rem; }
+  .prose h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 600; margin-top: 2rem; }
+  .prose > :first-child { margin-top: 0; }
+  .prose ul, .prose ol { padding-left: 1.2rem; list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li + li { margin-top: 0.5rem; }
+  .prose li::marker { color: #8796a5; }
+  .prose code { font: 400 0.86em 'Hanken Grotesk', sans-serif; background: #eef2f6; padding: 0.1em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+  .prose pre { overflow-x: auto; padding: 1rem; background: #eef2f6; }
+  .prose img { margin-block: 1.6rem; }
+
+  /* A highlight is bold text directly before a footnote mark. */
+  .prose .highlight { --tint: var(--mark); background: linear-gradient(var(--tint), var(--tint)) no-repeat 0 / 100% 100%; font-weight: inherit; padding: 0.06em 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .prose .highlight.limit { --tint: var(--limit); }
+  /* Marked as the reader gets to it: the script sets .unread, then swaps it for .seen. */
+  .prose .highlight.unread { background-size: 0 100%; }
+  .prose .highlight { transition: box-shadow 0.2s; }
+  .prose .highlight.seen { transition: background-size 0.6s var(--in-out), box-shadow 0.2s; }
+  .note.unread { opacity: 0; }
+  .prose .note.seen { transition: opacity 0.45s 0.35s var(--out), translate 0.25s var(--out), background-color 0.2s; }
+  .prose .highlight.on { box-shadow: 0 0.14em 0 var(--ink); }
+  .prose sup { font: 600 0.72rem/0 'Hanken Grotesk', sans-serif; margin-left: 0.15em; }
+  .prose sup a { position: relative; text-decoration: none; }
+  /* A bigger tap area than the small number itself. */
+  .prose sup a::after { content: ''; position: absolute; inset: -9px; }
+  .prose sup a:hover { text-decoration: underline; }
+
+  .note { --tint: var(--mark); display: block; background: color-mix(in srgb, var(--tint) 38%, #fff); padding: 0.75rem 0.95rem; font: 400 0.98rem/1.45 'Hanken Grotesk', sans-serif; color: var(--ink); }
+  .note[id*='fn-limit'] { --tint: var(--limit); }
+  .note { transition: background-color 0.2s; }
+  .note.on { background: var(--tint); }
+  [id*='fn-limit'].note::before, li[id*='fn-limit']::before { content: 'Known limit'; display: block; font-weight: 700; }
+  li > .note, p + .note { margin-top: 0.7rem; }
+
+  .prose .footnotes { margin-top: 3rem; font: 400 1rem/1.5 'Hanken Grotesk', sans-serif; }
+  .prose .footnotes h2 { font: 600 1.2rem/1.2 'Hanken Grotesk', sans-serif; margin-bottom: 0.6rem; }
+
+  @media (min-width: 60rem) {
+    .prose { max-width: min(38rem, 100% - 21rem); }
+    .prose .note { float: right; clear: right; width: 18rem; margin: 0 -21rem 0.9rem 0; transition: translate 0.25s var(--out), background-color 0.2s; }
+    .note.on { translate: -0.5rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .prose .note, .prose .highlight { transition: none; }
+  }
+</style>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('.sheet')!;
+  const agent = document.querySelector<HTMLElement>('.agent')!;
+  const stack = document.querySelector<HTMLElement>('.stack')!;
+  const beam = document.querySelector<HTMLElement>('.beam')!;
+
+  // Notes: lift each footnote out of the list at the bottom and set it beside its highlight.
+  const list = sheet.querySelector<HTMLElement>('[data-footnotes]');
+  const placed: { note: HTMLElement; mark: Element; block: Element }[] = [];
+  for (const li of list?.querySelectorAll('li[id]') ?? []) {
+    const refs = [...sheet.querySelectorAll<HTMLAnchorElement>(`a[data-footnote-ref][href="#${li.id}"]`)];
+    const mark = refs[0]?.closest('sup');
+    const block = mark?.closest('li, p, h2, h3, td, blockquote');
+    if (!mark || !block) continue;
+
+    const note = document.createElement('span');
+    note.className = 'note';
+    note.setAttribute('role', 'note');
+    note.id = li.id.replace('user-content-', 'note-');
+    note.innerHTML = li.innerHTML;
+    note.querySelectorAll('[data-footnote-backref]').forEach((link) => link.remove());
+
+    note.dataset.note = li.id;
+    for (const ref of refs) {
+      ref.href = `#${note.id}`;
+      const sup = ref.closest('sup')!;
+      sup.dataset.note = li.id;
+      const bold = sup.previousElementSibling;
+      if (bold instanceof HTMLElement && bold.matches('.highlight')) bold.dataset.note = li.id;
+    }
+    placed.push({ note, mark, block });
+  }
+  if (list) list.hidden = true;
+
+  const wide = matchMedia('(min-width: 60rem)');
+  const place = () =>
+    placed.forEach(({ note, mark, block }, i) => {
+      const previous = placed[i - 1];
+      if (wide.matches) mark.after(note);
+      else if (previous?.block === block) previous.note.after(note);
+      else if (block.tagName === 'LI') block.append(note);
+      else block.after(note);
+    });
+  place();
+  wide.addEventListener('change', place);
+
+  const light = (on: boolean) => (event: Event) => {
+    const id = (event.target as Element).closest<HTMLElement>('[data-note]')?.dataset.note;
+    if (id) sheet.querySelectorAll(`[data-note="${id}"]`).forEach((el) => el.classList.toggle('on', on));
+  };
+  for (const type of ['mouseover', 'focusin']) sheet.addEventListener(type, light(true));
+  for (const type of ['mouseout', 'focusout']) sheet.addEventListener(type, light(false));
+
+  // Each claim is marked, and its note handed over, once it is on screen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const marks = sheet.querySelectorAll('.highlight, .note');
+    const reader = new IntersectionObserver(
+      (entries) => {
+        // Several on screen at once are marked one after another.
+        let wait = 0;
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting || !target.classList.contains('unread')) continue;
+          const id = (target as HTMLElement).dataset.note;
+          const both = id ? [...sheet.querySelectorAll(`[data-note="${id}"]`)] : [target];
+          both.forEach((el) => reader.unobserve(el));
+          setTimeout(() => both.forEach((el) => el.classList.replace('unread', 'seen')), wait);
+          wait += 180;
+        }
+      },
+      { threshold: 0.6, rootMargin: '0px 0px -12% 0px' },
+    );
+    marks.forEach((el) => {
+      el.classList.add('unread');
+      reader.observe(el);
+    });
+  }
+
+  // For people / For agents
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.switch button')];
+  let view = 'people';
+
+  async function show(next: string) {
+    if (next === view) return;
+    view = next;
+    const agents = view === 'agents';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    sheet.inert = agents;
+    agent.inert = !agents;
+    sheet.hidden = agent.hidden = false;
+    stack.scrollIntoView({ behavior: 'instant' });
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      beam.hidden = false;
+      const timing = { duration: 900, easing: 'cubic-bezier(.6, 0, .2, 1)', direction: agents ? 'normal' : 'reverse' } as const;
+      const from = { clipPath: 'inset(0 0 100% 0)' };
+      const to = { clipPath: 'inset(0 0 calc(100% - 100vh) 0)' };
+      agent.animate([from, to], timing);
+      await beam.animate([{ translate: '0 0' }, { translate: '0 100vh' }], timing).finished.catch(() => {});
+    }
+    if (view !== next) return; // pressed again mid-sweep
+    beam.hidden = true;
+    sheet.hidden = agents;
+    agent.hidden = !agents;
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view!)));
+  document.querySelector<HTMLElement>('.switch')!.hidden = false;
+</script>

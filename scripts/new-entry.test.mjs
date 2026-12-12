@@ -180,8 +180,9 @@ test('schema presence: project template has all required fields', async () => {
     assertFrontmatterHas(written, 'title');
     assertFrontmatterHas(written, 'techStack');
     assertFrontmatterHas(written, 'isPublished');
-    assertFrontmatterHas(written, 'isFeatured');
+    assertFrontmatterHas(written, 'steps');
     assertFrontmatterHas(written, 'order');
+    assert.ok(written.includes('[^'), 'template shows a highlight with its note');
   });
 });
 
@@ -191,6 +192,7 @@ test('schema presence: experience template has all required fields', async () =>
     assert.equal(result.code, 0, result.stderr);
     const written = await readFile(join(dir, 'experience', 'x.md'), 'utf8');
     assertFrontmatterHas(written, 'position');
+    assertFrontmatterHas(written, 'shortDescription');
     assertFrontmatterHas(written, 'startDate');
     assertFrontmatterHas(written, 'order');
   });

@@ -1,0 +1,28 @@
+---
+import { profile } from '../../data/profile';
+import siteConfig from '../../data/siteConfig.json';
+
+const { socialLinks } = siteConfig;
+const { email, social } = profile;
+
+const socials = [
+  { label: 'GitHub', url: social.github, show: socialLinks.github },
+  { label: 'LinkedIn', url: social.linkedin, show: socialLinks.linkedin },
+  { label: 'Kaggle', url: social.kaggle, show: socialLinks.kaggle },
+  { label: 'Twitter', url: social.twitter, show: socialLinks.twitter },
+].filter(({ url, show }) => url && show);
+---
+
+<section id="contact" aria-label="Contact">
+  <div class="wrap">
+    <h2><a href={`mailto:${email}`}>{email}</a></h2>
+    <ul>{socials.map(({ label, url }) => <li><a href={url}>{label}</a></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  section { background: var(--line); color: #10233a; padding-block: 5rem; }
+  h2 { font-size: clamp(1.35rem, 5.4vw, 5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 0.8rem; }
+  ul a { display: inline-block; padding-block: 0.6rem; }
+</style>

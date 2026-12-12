@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Review from '../../layouts/Review.astro';
+import { formatDateRange } from '../../utils/dates';
+import { agentView, readNotes } from '../../utils/notes';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('experience');
+  return jobs.map((job) => ({
+    params: { slug: job.id.replace(/\.md$/, '') },
+    props: { job },
+  }));
+}
+
+const { job } = Astro.props;
+const { Content } = await render(job);
+const { data, body } = job;
+
+const facts = [
+  data.company && data.position,
+  formatDateRange(data.startDate, data.endDate, data.isCurrent),
+  data.location,
+].filter((fact) => !!fact) as string[];
+---
+
+<Review
+  title={data.company || data.position}
+  lead={data.shortDescription}
+  facts={facts}
+  links={[]}
+  json={agentView(data, readNotes(body))}
+  slug={job.id.replace(/\.md$/, '')}
+  kind="experience"
+>
+  <Content />
+</Review>

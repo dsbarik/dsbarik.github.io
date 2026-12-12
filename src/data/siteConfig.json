@@ -1,6 +1,5 @@
 {
   "sections": {
-    "about": true,
     "skills": true,
     "projects": true,
     "timeline": true,
@@ -18,11 +17,9 @@
 
   "profile": {
     "name": "Dibya Sampad Barik",
-    "title": "AI/ML Engineer",
-    "bio": "AI/ML Engineer with experience building production-oriented machine learning systems, LLM applications, evaluation pipelines, and scalable inference APIs.",
-    "about": "I build production-oriented machine learning systems with a focus on LLM applications, evaluation pipelines, and scalable inference APIs. My work spans LangGraph-based agentic workflows, RAG systems for scientific documents, quantum-classical hybrid models, and full-stack ML deployment with FastAPI and Docker.\n\nI hold an M.Sc. in Computer Science (Big Data Analytics) from Central University of Rajasthan and an M.Sc. in Mathematics from Central University of Jharkhand. When I am not training models or building pipelines, you will find me competing on Kaggle (Kaggle Master in Notebooks) or exploring new research in NLP and computer vision.",
+    "title": "Junior AI Developer at Settlemed",
+    "bio": "I build AI agents that read documents, most of them handwritten, and the software around them. The agents show their sources and ask a person when they're unsure.",
     "email": "barikdibyasampad@gmail.com",
-    "photo": "/images/profile.png",
     "resume": "/resume.pdf",
     "location": "India",
     "social": {
@@ -30,27 +27,20 @@
       "linkedin": "https://www.linkedin.com/in/dsbarik",
       "kaggle": "https://www.kaggle.com/darkdevil18",
       "twitter": ""
-    },
-    "highlights": [
-      "Machine Learning",
-      "Deep Learning",
-      "LLMs & RAG",
-      "NLP",
-      "Computer Vision",
-      "Python",
-      "Quantum ML"
-    ]
+    }
   },
 
   "skillCategories": [
     {
-      "name": "Programming Languages",
-      "icon": "fas fa-code",
-      "skills": ["Python", "C++", "SQL", "MATLAB", "R"]
+      "name": "Languages",
+      "skills": [
+        "Python",
+        "C++",
+        "SQL"
+      ]
     },
     {
       "name": "AI & Machine Learning",
-      "icon": "fas fa-brain",
       "skills": [
         "PyTorch",
         "TensorFlow",
@@ -58,57 +48,57 @@
         "XGBoost",
         "CatBoost",
         "Transformers",
-        "Hugging Face",
-        "PennyLane"
+        "Hugging Face"
       ]
     },
     {
       "name": "Generative AI",
-      "icon": "fas fa-robot",
       "skills": [
-        "LLMs",
+        "Large Language Models (LLMs)",
+        "Agentic AI",
+        "Claude Agent SDK",
+        "Model Context Protocol (MCP)",
         "LangGraph",
         "LangChain",
         "LlamaIndex",
-        "RAG",
-        "Agentic AI",
-        "Prompt Engineering"
-      ]
-    },
-    {
-      "name": "Data Science & Analysis",
-      "icon": "fas fa-chart-line",
-      "skills": [
-        "Pandas",
-        "NumPy",
-        "Matplotlib",
-        "Seaborn",
-        "Plotly",
-        "Jupyter"
+        "Retrieval-Augmented Generation (RAG)",
+        "ChromaDB",
+        "FAISS",
+        "Prompt Engineering",
+        "LLM Evaluation"
       ]
     },
     {
       "name": "Data & Infrastructure",
-      "icon": "fas fa-server",
       "skills": [
         "FastAPI",
+        "Pydantic",
+        "pytest",
         "Docker",
-        "ChromaDB",
-        "FAISS",
-        "SQLite",
+        "Cloudflare (R2)",
+        "AWS S3",
+        "Supabase",
         "Git",
-        "Linux"
+        "Linux",
+        "NumPy",
+        "Pandas"
       ]
     },
     {
       "name": "Domains",
-      "icon": "fas fa-flask",
       "skills": [
         "NLP",
         "Computer Vision",
         "Recommendation Systems",
-        "Quantum ML"
+        "Quantum ML (PennyLane)"
       ]
     }
+  ],
+
+  "achievements": [
+    "Kaggle Notebooks Master (legacy tier)",
+    "GATE DA AIR 2245 (2026) and 4559 (2024)",
+    "GATE CS AIR 9868 (2023)",
+    "IIT JAM Mathematics AIR 2390 (2021)"
   ]
 }
